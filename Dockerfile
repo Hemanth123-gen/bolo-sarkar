@@ -26,6 +26,9 @@ COPY backend/ ./
 RUN python scripts/pregenerate_audio.py
 
 COPY --from=web /web/dist ./static
+# Hosts such as Hugging Face Spaces run the container as a non-root user (uid 1000):
+# the conversation database and live voice clips must still be writable.
+RUN mkdir -p /data && chmod -R a+rwX /data /app/audio_cache
 EXPOSE 8000
 HEALTHCHECK --interval=10s --timeout=3s --start-period=60s --retries=6 \
   CMD python -c "import urllib.request,json,sys; sys.exit(0 if json.load(urllib.request.urlopen('http://localhost:8000/api/health'))['ready'] else 1)"
