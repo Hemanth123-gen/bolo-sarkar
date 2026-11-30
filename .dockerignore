@@ -1,0 +1,11 @@
+**/node_modules
+frontend/dist
+frontend/public/vad
+**/__pycache__
+**/.pytest_cache
+.git
+.env
+models
+audio_cache
+data
+docs

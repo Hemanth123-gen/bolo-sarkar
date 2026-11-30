@@ -1,0 +1,96 @@
+export type Lang = "te" | "hi";
+
+// Every on-screen word in Telugu and Hindi, with an English line underneath for judges and helpers.
+const ui = {
+  appName: { te: "బోలో సర్కార్", hi: "बोलो सरकार", en: "Bolo-Sarkar" },
+  tagline: { te: "మాట్లాడితే చాలు, మీ పెన్షన్ సమస్యకు దారి చూపిస్తాం", hi: "बस बोलिए, आपकी पेंशन की समस्या का रास्ता बताएँगे", en: "Just speak: we show you the way to fix your pension problem" },
+  start: { te: "మాట్లాడటం మొదలుపెట్టండి", hi: "बोलना शुरू करें", en: "Start talking" },
+  startHint: { te: "మైక్ బటన్ నొక్కండి. తర్వాత మామూలుగా మాట్లాడండి, ఏమీ నొక్కనవసరం లేదు.", hi: "माइक बटन दबाइए। फिर आराम से बोलिए, कुछ और दबाने की ज़रूरत नहीं।", en: "Tap the mic once. Then just talk: no more buttons needed." },
+  listening: { te: "వింటున్నాను… మాట్లాడండి", hi: "सुन रहा हूँ… बोलिए", en: "Listening… speak now" },
+  hearing: { te: "వింటున్నాను…", hi: "सुन रहा हूँ…", en: "Hearing you…" },
+  thinking: { te: "అర్థం చేసుకుంటున్నాను…", hi: "समझ रहा हूँ…", en: "Understanding…" },
+  speaking: { te: "మాట్లాడుతున్నాను… మధ్యలో మాట్లాడవచ్చు", hi: "बोल रहा हूँ… बीच में बोल सकते हैं", en: "Speaking… you can interrupt" },
+  connecting: { te: "సిద్ధమవుతోంది…", hi: "तैयार हो रहा है…", en: "Getting ready…" },
+  demo: { te: "డెమో చూడండి", hi: "डेमो देखें", en: "Play demo case" },
+  demoRunning: { te: "డెమో నడుస్తోంది", hi: "डेमो चल रहा है", en: "Demo running" },
+  stop: { te: "ఆపండి", hi: "रोकें", en: "Stop" },
+  repeat: { te: "మళ్ళీ చెప్పండి", hi: "फिर से बोलें", en: "Repeat" },
+  restart: { te: "మొదటి నుంచి", hi: "शुरू से", en: "Start over" },
+  heard: { te: "మీరు చెప్పింది", hi: "आपने कहा", en: "You said" },
+  typeInstead: { te: "టైప్ చేయండి", hi: "टाइप करें", en: "Type instead" },
+  send: { te: "పంపండి", hi: "भेजें", en: "Send" },
+  understood: { te: "అర్థమైనవి", hi: "समझी गई बातें", en: "What I understood" },
+  reason: { te: "కారణం", hi: "कारण", en: "Why your pension is stuck" },
+  whatToSay: { te: "సచివాలయంలో ఇలా చెప్పండి", hi: "सचिवालय में ऐसे कहिए", en: "Say this at the secretariat" },
+  bring: { te: "ఈ పత్రాలు తీసుకెళ్ళండి", hi: "ये कागज़ ले जाइए", en: "Documents to carry" },
+  letter: { te: "దరఖాస్తు లేఖ", hi: "आवेदन पत्र", en: "Request letter" },
+  complaint: { te: "ఫిర్యాదు లేఖ (15 రోజుల తర్వాత)", hi: "शिकायत पत्र (15 दिन बाद)", en: "Complaint (after 15 days)" },
+  newCase: { te: "కొత్త సమస్య", hi: "नई समस्या", en: "New problem" },
+  print: { te: "ప్రింట్ / PDF", hi: "प्रिंट / PDF", en: "Print / save PDF" },
+  back: { te: "వెనక్కి", hi: "वापस", en: "Back" },
+  conversations: { te: "సంభాషణలు", hi: "बातचीत", en: "Conversations" },
+  replyTime: { te: "జవాబు సమయం", hi: "जवाब का समय", en: "Reply time" },
+  micBlocked: { te: "మైక్ అనుమతి లేదు. బ్రౌజర్‌లో మైక్‌ని అనుమతించండి.", hi: "माइक की अनुमति नहीं है। ब्राउज़र में माइक की अनुमति दीजिए।", en: "Microphone is blocked. Allow the microphone in your browser." },
+  silentMic: { te: "మైక్ నుంచి శబ్దం రావడం లేదు. కంప్యూటర్‌లో మైక్ వాల్యూమ్ సున్నాలో ఉందేమో లేదా మ్యూట్ అయిందేమో చూడండి (సెట్టింగ్స్ → సౌండ్ → ఇన్‌పుట్).", hi: "माइक से कोई आवाज़ नहीं आ रही। कंप्यूटर में माइक का वॉल्यूम शून्य या म्यूट तो नहीं, देखिए (सेटिंग्स → साउंड → इनपुट)।", en: "No sound is coming from the microphone. Its volume may be zero or muted: check Settings → Sound → Input." },
+  offline: { te: "సర్వర్‌తో కనెక్షన్ పోయింది. మళ్ళీ ప్రయత్నిస్తోంది…", hi: "सर्वर से कनेक्शन टूटा। फिर कोशिश हो रही है…", en: "Lost connection to the server. Retrying…" },
+  privacy: { te: "మీ మాటలు ఈ కంప్యూటర్‌లోనే ఉంటాయి. ఇంటర్నెట్‌కి పంపబడవు.", hi: "आपकी बातें इसी कंप्यूटर पर रहती हैं। इंटरनेट पर नहीं भेजी जातीं।", en: "Your voice stays on this computer. Nothing is sent to the internet." },
+  name: { te: "పేరు", hi: "नाम", en: "Name" },
+  village: { te: "గ్రామం / వార్డు", hi: "गांव / वार्ड", en: "Village / ward" },
+  aadhaar: { te: "ఆధార్ చివరి 4 అంకెలు", hi: "आधार के आखिरी 4 अंक", en: "Aadhaar last 4 digits" },
+  phone: { te: "ఫోన్", hi: "फ़ोन", en: "Phone" },
+  date: { te: "తేదీ", hi: "तारीख", en: "Date" },
+  signature: { te: "సంతకం / వేలిముద్ర", hi: "हस्ताक्षर / अंगूठा", en: "Signature / thumb impression" },
+  subject: { te: "విషయం", hi: "विषय", en: "Subject" },
+  respected: { te: "గౌరవనీయులైన", hi: "आदरणीय", en: "Respected Sir / Madam," },
+  yoursFaithfully: { te: "భవదీయులు", hi: "भवदीय", en: "Yours faithfully" },
+  showEnglish: { te: "ఇంగ్లీష్‌లో చూపించు", hi: "अंग्रेज़ी में दिखाएँ", en: "Show in English" },
+  showNative: { te: "తెలుగులో చూపించు", hi: "हिंदी में दिखाएँ", en: "Show in my language" },
+  noConversations: { te: "ఇంకా సంభాషణలు లేవు", hi: "अभी कोई बातचीत नहीं", en: "No conversations yet" },
+  brandSub: { te: "ఎన్టీఆర్ భరోసా పెన్షన్ సహాయం", hi: "एनटीआर भरोसा पेंशन सहायता", en: "NTR Bharosa pension help" },
+  heardBy: { te: "యంత్రం విన్నది:", hi: "मशीन ने सुना:", en: "Speech recognition heard:" },
+  demoTag: { te: "డెమో", hi: "डेमो", en: "demo" },
+  notFinished: { te: "పూర్తి కాలేదు", hi: "पूरी नहीं हुई", en: "Not finished" },
+  turns: { te: "మాటలు", hi: "बातें", en: "turns" },
+  storedNote: { te: "ప్రతి సంభాషణ ఈ కంప్యూటర్‌లోనే భద్రంగా ఉంటుంది, జవాబు సమయంతో సహా.", hi: "हर बातचीत इसी कंप्यूटर पर सुरक्षित रहती है, जवाब के समय के साथ।", en: "Every turn is stored on this computer with its reply time. Nothing leaves this computer." },
+  person: { te: "వ్యక్తి", hi: "व्यक्ति", en: "Person" },
+  sttTime: { te: "వినడానికి", hi: "सुनने में", en: "speech to text" },
+  serverTime: { te: "మొత్తం", hi: "कुल", en: "server" },
+  englishToggle: { te: "ఇంగ్లీష్ ఉపశీర్షికలు", hi: "अंग्रेज़ी उपशीर्षक", en: "English captions" },
+  ms: { te: "మి.సె.", hi: "मि.से.", en: "ms" },
+  seconds: { te: "సె.", hi: "से.", en: "s" },
+} as const;
+
+export type Key = keyof typeof ui;
+export const t = (key: Key, lang: Lang) => ui[key][lang];
+export const en = (key: Key) => ui[key].en;
+
+export const factLabels: Record<string, Record<string, { te: string; hi: string; en: string }>> = {
+  pension_type: {
+    widow: { te: "వితంతు పెన్షన్", hi: "विधवा पेंशन", en: "Widow pension" },
+    old_age: { te: "వృద్ధాప్య పెన్షన్", hi: "वृद्धावस्था पेंशन", en: "Old-age pension" },
+    disability: { te: "వికలాంగుల పెన్షన్", hi: "विकलांग पेंशन", en: "Disability pension" },
+  },
+  office_said: {
+    mapping: { te: "ఆఫీసు: హౌస్ మ్యాపింగ్", hi: "दफ़्तर: हाउस मैपिंग", en: "Office: household mapping" },
+    ekyc: { te: "ఆఫీసు: వేలిముద్ర", hi: "दफ़्तर: अंगूठा", en: "Office: fingerprint / eKYC" },
+    reverification: { te: "ఆఫీసు: పరిశీలన", hi: "दफ़्तर: जांच", en: "Office: re-verification" },
+    ineligible: { te: "ఆఫీసు: అర్హత లేదు", hi: "दफ़्तर: पात्र नहीं", en: "Office: not eligible" },
+    none: { te: "ఆఫీసు ఏమీ చెప్పలేదు", hi: "दफ़्तर ने कुछ नहीं बताया", en: "Office gave no reason" },
+  },
+  problem: {
+    stopped: { te: "ఆగిపోయింది", hi: "रुक गई", en: "Stopped" },
+    never_started: { te: "ఎప్పుడూ రాలేదు", hi: "कभी नहीं मिली", en: "Never started" },
+    not_credited: { te: "డబ్బులు పడటం లేదు", hi: "पैसे नहीं आ रहे", en: "Money not credited" },
+  },
+};
+
+export const yesNoLabels: Record<string, { te: string; hi: string; en: string }> = {
+  other_pensioner: { te: "ఇంట్లో ఇంకొకరికి పెన్షన్", hi: "घर में और पेंशन", en: "Another pension in household" },
+  other_lives_with_you: { te: "వాళ్ళు మీతోనే ఉంటారు", hi: "वह साथ रहते हैं", en: "They live with you" },
+  death_certificate: { te: "మరణ ధృవీకరణ పత్రం", hi: "मृत्यु प्रमाण पत्र", en: "Death certificate" },
+  aadhaar_linked: { te: "ఆధార్ లింక్", hi: "आधार लिंक", en: "Aadhaar linked to bank" },
+  fingerprint_ok: { te: "వేలిముద్ర పడుతుంది", hi: "अंगूठा लगता है", en: "Fingerprint works" },
+  moved: { te: "ఊరు మారారు", hi: "जगह बदली", en: "Moved recently" },
+  sadarem_ok: { te: "సదరం సర్టిఫికేట్", hi: "सदरम प्रमाण पत्र", en: "SADAREM certificate" },
+  age_ok: { te: "60 ఏళ్ళు దాటారు", hi: "60 साल से ऊपर", en: "Aged 60+" },
+};

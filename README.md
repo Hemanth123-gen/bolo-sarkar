@@ -1,0 +1,129 @@
+# Bolo-Sarkar · బోలో సర్కార్ · बोलो सरकार
+
+**Find out why your pension is stuck, and exactly what to do, just by speaking Telugu or Hindi.**
+
+A voice-first assistant for Andhra Pradesh's **NTR Bharosa pensions** (widow, old-age, disability). She explains her
+problem in her own words; it asks only what is missing, tells her in plain speech **why** the pension is stuck,
+**what to say** at the village secretariat, **which documents** to carry, and prints a **request letter** and a
+**complaint** for her. Built for *Build for Bharat* (Scaler × Wispr Flow), theme: public infrastructure and civic services.
+
+## Run it (one command)
+
+```bash
+docker compose up
+```
+
+Then open **http://localhost:8000** in Chrome or Edge and allow the microphone.
+
+- No API keys, no `.env` file, no login, no GPU. Everything is open-source and runs on your machine.
+- The first run downloads about 400 MB of models at fixed versions (checksums verified) and takes 5-15 minutes.
+  After that it starts in seconds. If a download fails because of the network, run the same command again.
+- **No microphone, or don't speak Telugu/Hindi?** Press **Play demo case**. A second voice speaks our real case
+  aloud, and it goes through the real pipeline (speech → text → understanding → rules). The demo answers whatever
+  the app actually asks, so it is not a recording.
+- Works offline once built: nothing you say leaves the computer.
+
+## Why it exists
+
+Our aunt has had no widow pension for 2 years. The office says *"your house mapping already shows one pension"*.
+That pension belongs to her mother-in-law, who lives with another son. She cannot read the documents and does not
+know what "house mapping" means, what to ask for, or what to carry. AP pays NTR Bharosa pensions to about 62 lakh
+people; the ones stuck like her are the least able to fix it. A form or an app that needs reading is useless to her.
+**She can explain everything by speaking, so the product is built around speaking.**
+
+## What it covers: one scheme, 8 reasons a pension gets stuck
+
+| # | Why it is stuck | What she is told to do |
+|---|---|---|
+| 1 | Household mapping shows another pensioner who lives elsewhere | Ask for household mapping correction |
+| 2 | Husband's death certificate missing (widow) | Get the certificate first |
+| 3 | Aadhaar not linked to the bank, so payment fails | Aadhaar seeding at the bank |
+| 4 | Not 60 yet (old-age) | Ask about other pensions; apply at 60 |
+| 5 | Fingerprint / eKYC fails | Ask for iris or face authentication, or a home visit |
+| 6 | Pension stopped after re-verification | Ask for the reason in writing, then appeal |
+| 7 | Moved to another village or town | Ask for pension transfer |
+| 8 | SADAREM certificate missing or under 40% (disability) | Apply, or ask for reassessment |
+
+Plus: another pensioner who *does* live with her (ask whether her category is an exception), and a safe fallback
+(ask for the reason in writing) when nothing fits. Advice is deliberately general and safe: who to ask, what to ask
+for, what to carry. We never state form numbers, fees or deadlines we cannot confirm.
+
+All rules, questions and spoken lines live in [`backend/config/`](backend/config) as YAML. **Changing advice means
+editing a file, not code.**
+
+## How it works
+
+```
+Browser (React)                              One Docker container (Python, FastAPI, port 8000)
+  mic → Silero VAD (0.6 s silence = done)  →  1. Speech to text   IndicConformer te/hi, ONNX int8
+                                              2. Understand       keyword lists + fuzzy match → facts
+                                              3. Conversation     which facts are still missing?
+                                              4. Diagnose         fixed rules in rules.yaml
+                                              5. Documents        what to say, checklist, letter, complaint
+  plays reply, shows captions   ←             6. Save + speak     SQLite; pre-made audio (Piper)
+```
+
+- **Asks only what is missing.** If she says everything in her first sentence, she gets the answer straight away.
+- **Asks again once, in simpler words**, if an answer is unclear; then moves on instead of repeating.
+- **Interruptions:** speak while it is talking and it stops at once. Voice commands: *మళ్ళీ చెప్పండి / फिर से बोलिए*
+  (repeat), *ఆపండి / रुकिए* (stop), *మొదటి నుంచి / शुरू से* (start over).
+- **Never searches the web during a conversation:** it would add 0.5-3 s per turn, need API keys, risk unofficial
+  answers about a widow's pension, fail on weak village internet, and send her details outside. Rules are a local copy
+  read instantly; updating them is a separate step (edit the YAML; in a pilot, an admin page or scheduled sync).
+
+## Speed (measured)
+
+Reply starts about **0.9 s** after she stops speaking on a 4-core laptop, **1.1-1.3 s** on 2 cores.
+Measured in Docker with no GPU. The key fix: ONNX Runtime threads are set to the container's CPU limit (it otherwise
+starts one thread per host core, and they fight): speech-to-text 0.85 → 0.31 s, speech synthesis 0.70 → 0.14 s.
+Every fixed reply is turned into audio at build time, so it plays instantly. Each turn's timing is logged on the
+**Conversations** page.
+
+| Choice | Measured | Rejected alternatives (measured) |
+|---|---|---|
+| IndicConformer te/hi ONNX int8 | 6% characters wrong; 0.3-0.5 s per short answer | Whisper small: wrong script, 44 s · Whisper large-v3-turbo: 11 s, 33% wrong · Vosk Telugu: 81% wrong |
+| Keyword rules for understanding | 20/20 test conversations pass, < 1 ms | Local LLMs (Qwen 2.5 1.5B / 3B): 7-14 s, 1-4 of 10 facts right |
+| Piper voices | 0.1-0.3 s per sentence; 97-98% heard back correctly | Indic Parler-TTS / AI4Bharat originals need a Hugging Face login |
+
+## Tests
+
+```bash
+docker compose run --rm bolo-sarkar sh -c "pip install -q pytest && python -m pytest -q tests"
+```
+
+Covers all 8 reasons in Telugu and Hindi, the real case said in one breath, unclear answers, and voice commands.
+
+## Project layout
+
+```
+backend/
+  app/           main.py (server) · speech_to_text · understand · conversation · diagnose · documents · text_to_speech · storage
+  config/        facts.yaml (questions + words) · rules.yaml (8 reasons, letters) · lines.yaml · demo.yaml
+  scripts/       download_models.py (fixed versions + checksums) · pregenerate_audio.py
+  tests/
+frontend/src/    App · useVoice (mic, turns, interruptions) · screens (Talk, Result, Letter, Conversations)
+```
+
+## Models and licences
+
+| Model | Use | Licence |
+|---|---|---|
+| [AI4Bharat IndicConformer Telugu / Hindi (ONNX export)](https://huggingface.co/OpenVoiceOS/ai4bharat-indicconformer-te-onnx) | Speech to text | MIT |
+| [Piper](https://github.com/rhasspy/piper) voice `te_IN-padmavathi-medium` | Telugu replies | CC-BY-4.0 (IndicVoices-R) |
+| Piper `hi_IN-pratham-medium` (replies), `hi_IN-priyamvada-medium` (Hindi demo voice) | Hindi | CC-BY-NC-SA 4.0: **non-commercial** |
+| Piper `te_IN-maya-medium` | Telugu demo voice | IIT Madras IndicTTS licence |
+| [Silero VAD](https://github.com/snakers4/silero-vad) via `@ricky0123/vad-web` | End of speech, in the browser | MIT |
+
+The Hindi voices are non-commercial; before any launch they will be replaced with recorded or commercially licensed voices.
+
+## Limits (honest)
+
+- It explains and prepares the right request; it **cannot change the government record**. An official still has to act.
+  The request letter and the 15-day complaint are how she pushes for that.
+- Checking her actual pension record would need an official government partnership: a next step, not this prototype.
+- Speech recognition can mishear in noisy places; the screen always shows what was heard, and she can repeat or type.
+
+## Next steps
+
+Phone call and WhatsApp voice notes, admin page for rules, more schemes, more languages, SMS reminders,
+a one-mandal pilot with village volunteers (targets: 200 users, 70% finish by voice alone).

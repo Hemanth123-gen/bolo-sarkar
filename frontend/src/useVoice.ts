@@ -1,0 +1,236 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { MicVAD } from "@ricky0123/vad-web";
+import type { Lang } from "./i18n";
+import { Player, clipTo16k, floatToBase64Pcm16 } from "./voice/audio";
+import { setStrict, startMic } from "./voice/mic";
+
+export type Status = "idle" | "connecting" | "listening" | "hearing" | "thinking" | "speaking";
+export type Line = { text: string; en: string; audio?: string };
+export type Bubble = { who: "app" | "user"; text: string; en?: string; demo?: boolean; heard?: string };
+export type Result = {
+  reason_id: string; number: number;
+  title: Line; explain: Line[]; say: Line; documents: Line[]; facts: Record<string, string>;
+  letter: { to: Line; subject: Line; body: Line };
+  complaint: { to: Line; subject: Line; body: Line };
+};
+type Reply = {
+  type: "reply"; turn: number; session: string; heard: string; lines: Line[]; asking: string | null;
+  result: Result | null; command: string | null; facts: Record<string, string>;
+  timing: { stt_ms: number | null; reply_ms: number | null };
+};
+type Demo = { opening: { text: string; audio: string }; answers: Record<string, { text: string; audio: string }> };
+
+const SILENCE_WAIT_MS = 600; // the VAD waits this long to be sure she finished; counted in the reply time we show
+
+export function useVoice(lang: Lang) {
+  const [status, setStatus] = useState<Status>("idle");
+  const [bubbles, setBubbles] = useState<Bubble[]>([]);
+  const [current, setCurrent] = useState<Line | null>(null);
+  const [facts, setFacts] = useState<Record<string, string>>({});
+  const [result, setResultState] = useState<Result | null>(() => {
+    try { return JSON.parse(sessionStorage.getItem("result") || "null"); } catch { return null; }
+  });
+  const setResult = (r: Result | null) => {
+    setResultState(r);
+    try { r ? sessionStorage.setItem("result", JSON.stringify(r)) : sessionStorage.removeItem("result"); } catch { /* fine */ }
+  };
+  const [replySeconds, setReplySeconds] = useState<number | null>(null);
+  const [error, setError] = useState<"mic" | "offline" | "silentMic" | null>(null);
+  const [demoRunning, setDemoRunning] = useState(false);
+  const [session, setSession] = useState("");
+
+  const ws = useRef<WebSocket | null>(null);
+  const vad = useRef<MicVAD | null>(null);
+  const player = useRef(new Player());
+  const turn = useRef(0);
+  const pending = useRef(0);
+  const speechEndedAt = useRef(0);
+  const lastLines = useRef<Line[]>([]);
+  const demo = useRef<{ data: Demo; steps: number } | null>(null);
+  const statusRef = useRef<Status>("idle");
+  const langRef = useRef(lang);
+  const setS = (s: Status) => { statusRef.current = s; setStatus(s); };
+
+  const send = (msg: object) => ws.current?.readyState === WebSocket.OPEN && ws.current.send(JSON.stringify(msg));
+
+  const afterSpeaking = useCallback(async (reply: Reply) => {
+    setStrict(vad.current, false);
+    if (reply.command === "end") { // she said thanks / "I'll handle it": stop listening, keep the result on screen
+      demo.current = null; setDemoRunning(false);
+      await vad.current?.pause();
+      const socket = ws.current; ws.current = null; socket?.close();
+      setS("idle");
+      return;
+    }
+    const d = demo.current;
+    if (d) {
+      if (reply.result || d.steps > 12) { demo.current = null; setDemoRunning(false); setS("idle"); return; }
+      const next = d.steps === 0 ? d.data.opening : reply.asking ? d.data.answers[reply.asking] : null;
+      if (!next) { demo.current = null; setDemoRunning(false); setS("idle"); return; }
+      d.steps++;
+      setS("hearing");
+      setBubbles((b) => [...b, { who: "user", text: next.text, demo: true }]);
+      const [samples] = await Promise.all([clipTo16k(next.audio), player.current.playAll([next.audio])]);
+      if (demo.current !== d) return; // the demo was stopped or restarted meanwhile
+      submitAudio(samples);
+      return;
+    }
+    setS(vad.current ? "listening" : "idle");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const onReply = useCallback(async (reply: Reply) => {
+    if (reply.turn < pending.current) return; // an older reply she already talked over
+    if (reply.command === "ignore") { setS(vad.current ? "listening" : "idle"); return; } // only humming: keep listening
+    setSession(reply.session);
+    setFacts(reply.facts);
+    if (reply.heard) {
+      setBubbles((b) => {
+        if (!demo.current) return [...b, { who: "user" as const, text: reply.heard }];
+        // Demo: show what speech recognition really heard under the demo sentence.
+        const i = b.map((x) => x.who).lastIndexOf("user");
+        return i < 0 ? b : b.map((x, j) => (j === i ? { ...x, heard: reply.heard } : x));
+      });
+    }
+    if (reply.result) setResult(reply.result);
+    if (reply.command === "stop") { player.current.stop(); setS(vad.current ? "listening" : "idle"); return; }
+    if (reply.command === "restart") { setResult(null); setFacts({}); }
+    if (!reply.lines.length) { afterSpeaking(reply); return; }
+    lastLines.current = reply.lines;
+    setBubbles((b) => [...b, ...reply.lines.map((l) => ({ who: "app" as const, text: l.text, en: l.en }))]);
+    setS("speaking");
+    setStrict(vad.current, true);
+    let first = true;
+    const done = await player.current.playAll(reply.lines.map((l) => l.audio!), (i) => {
+      setCurrent(reply.lines[i]);
+      if (first && reply.turn > 0 && speechEndedAt.current) {
+        setReplySeconds((performance.now() - speechEndedAt.current + (demo.current ? 0 : SILENCE_WAIT_MS)) / 1000);
+      }
+      first = false;
+    });
+    if (done) afterSpeaking(reply);
+  }, [afterSpeaking]);
+
+  const connect = useCallback((isDemo: boolean) => new Promise<void>((resolve) => {
+    ws.current?.close();
+    const proto = location.protocol === "https:" ? "wss" : "ws";
+    const socket = new WebSocket(`${proto}://${location.host}/ws`);
+    ws.current = socket;
+    socket.onopen = () => {
+      setError(null);
+      turn.current = 0; pending.current = 0;
+      socket.send(JSON.stringify({ type: "start", lang: langRef.current, demo: isDemo, turn: 0 }));
+      resolve();
+    };
+    socket.onmessage = (e) => onReply(JSON.parse(e.data));
+    socket.onclose = () => { if (ws.current === socket && statusRef.current !== "idle") setError("offline"); };
+  }), [onReply]);
+
+  function submitAudio(samples: Float32Array) {
+    const id = ++turn.current;
+    pending.current = id;
+    speechEndedAt.current = performance.now();
+    setS("thinking");
+    send({ type: "audio", turn: id, pcm: floatToBase64Pcm16(samples) });
+  }
+
+  /** Always a fresh microphone stream: the device may have changed (headset connected or disconnected). */
+  async function openMic() {
+    const old = vad.current;
+    vad.current = null;
+    await old?.destroy();
+    vad.current = await startMic({
+      onSpeechStart: () => {
+        if (demo.current) return;
+        if (player.current.playing) player.current.stop(); // she interrupted: stop talking at once
+        if (statusRef.current === "thinking") send({ type: "cancel", turn: pending.current });
+        setS("hearing");
+      },
+      onSpeechEnd: (audio) => { if (!demo.current) submitAudio(audio); },
+      onMisfire: () => { if (statusRef.current === "hearing") setS("listening"); },
+      onLevel: (p) => document.documentElement.style.setProperty("--level", p.toFixed(2)),
+      onSilentMic: () => setError("silentMic"),
+    });
+    setStrict(vad.current, player.current.playing);
+  }
+
+  // A headset was plugged in or removed while talking: switch to the new microphone without losing the conversation.
+  useEffect(() => {
+    const onChange = () => {
+      if (vad.current && !demo.current && statusRef.current !== "idle") openMic().catch(() => setError("mic"));
+    };
+    navigator.mediaDevices?.addEventListener?.("devicechange", onChange);
+    return () => navigator.mediaDevices?.removeEventListener?.("devicechange", onChange);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const resetView = () => { setBubbles([]); setResult(null); setFacts({}); setCurrent(null); setReplySeconds(null); };
+
+  const start = useCallback(async () => {
+    stopDemo();
+    resetView();
+    setS("connecting");
+    try {
+      await openMic();
+    } catch {
+      setError("mic");
+      setS("idle");
+      return;
+    }
+    await connect(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [connect]);
+
+  const startDemo = useCallback(async () => {
+    player.current.stop();
+    await vad.current?.pause();
+    resetView();
+    setS("connecting");
+    const data: Demo = await (await fetch(`/api/demo/${langRef.current}`)).json();
+    demo.current = { data, steps: 0 };
+    setDemoRunning(true);
+    await connect(true);
+  }, [connect]);
+
+  function stopDemo() {
+    if (demo.current) { demo.current = null; setDemoRunning(false); }
+  }
+
+  const stop = useCallback(async () => {
+    stopDemo();
+    player.current.stop();
+    await vad.current?.pause();
+    ws.current?.close();
+    ws.current = null;
+    setS("idle");
+  }, []);
+
+  const repeat = useCallback(() => {
+    if (!lastLines.current.length) return;
+    onReply({ type: "reply", turn: pending.current, session, heard: "", lines: lastLines.current, asking: null, result: null, command: null, facts, timing: { stt_ms: null, reply_ms: null } });
+  }, [onReply, session, facts]);
+
+  const sendText = useCallback((text: string) => {
+    if (!text.trim()) return;
+    const id = ++turn.current;
+    pending.current = id;
+    speechEndedAt.current = 0;
+    player.current.stop();
+    setS("thinking");
+    send({ type: "text", turn: id, text });
+  }, []);
+
+  // Switching language starts a fresh conversation in that language.
+  useEffect(() => {
+    if (langRef.current === lang) return;
+    langRef.current = lang;
+    if (demo.current) { startDemo(); return; } // restart the demo in the new language
+    if (statusRef.current === "idle") { resetView(); return; } // an old answer in the other language would confuse
+    if (statusRef.current !== "idle") { player.current.stop(); resetView(); setS("connecting"); connect(false); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lang]);
+
+  useEffect(() => () => { player.current.stop(); vad.current?.destroy(); ws.current?.close(); }, []);
+
+  return { status, bubbles, current, facts, result, replySeconds, error, demoRunning, session, start, startDemo, stop, repeat, sendText };
+}

@@ -1,0 +1,286 @@
+# The 8 reasons an NTR Bharosa pension gets stuck, and what to do about each.
+# Rules are checked in order. `when` lists facts that must ALL be true; a list means "any of these values".
+# `hint`: if the office already said this, the rule is checked first.
+# Instructions stay general and safe: who to ask, what to ask for, which papers to carry.
+# No form numbers, fees or deadlines that we cannot confirm. To change advice, edit this file: no code change needed.
+
+reasons:
+  - id: mapping_correction
+    number: 1
+    hint: mapping
+    when: {other_pensioner: "yes", other_lives_with_you: "no"}
+    title:
+      te: "ఇంటి మ్యాపింగ్ తప్పుగా ఉంది"
+      hi: "घर की मैपिंग गलत है"
+      en: "Wrong household mapping"
+    explain:
+      te: ["మీ ఇంటి రికార్డులో పెన్షన్ వస్తున్న ఇంకొకరు నమోదై ఉన్నారు.", "కానీ వాళ్ళు నిజానికి వేరే ఇంట్లో ఉంటున్నారు.", "అందుకే మీ ఇంటికి ఇప్పటికే పెన్షన్ ఉందని రికార్డు చూపిస్తోంది. ఇది సరిచేయించుకోవచ్చు."]
+      hi: ["आपके घर के रिकॉर्ड में पेंशन पाने वाला एक और व्यक्ति दर्ज है।", "लेकिन वह असल में दूसरे घर में रहते हैं।", "इसलिए रिकॉर्ड दिखाता है कि आपके घर में पहले से पेंशन है। इसे ठीक करवाया जा सकता है।"]
+      en: ["Another person who gets a pension is recorded in your household.", "But they actually live in a different house.", "That is why the record shows your house already has a pension. This can be corrected."]
+    say:
+      te: "నా ఇంటి మ్యాపింగ్ సరిచేయండి. పెన్షన్ వస్తున్న వ్యక్తి మా ఇంట్లో ఉండటం లేదు."
+      hi: "मेरे घर की मैपिंग ठीक कीजिए। पेंशन पाने वाले व्यक्ति हमारे घर में नहीं रहते।"
+      en: "Please correct my household mapping. The person who gets the pension does not live in our house."
+    documents:
+      - {te: "మీ ఆధార్ కార్డు", hi: "आपका आधार कार्ड", en: "Your Aadhaar card"}
+      - {te: "రేషన్ కార్డు లేదా రైస్ కార్డు", hi: "राशन कार्ड या राइस कार्ड", en: "Ration / rice card"}
+      - {te: "ఆ వ్యక్తి వేరే ఇంట్లో ఉంటున్నారని చూపే ఏదైనా పత్రం, ఉదాహరణకు వాళ్ళ రేషన్ కార్డు", hi: "वह व्यक्ति दूसरे घर में रहते हैं, यह दिखाने वाला कोई कागज़, जैसे उनका राशन कार्ड", en: "Any paper showing that person lives elsewhere, for example their ration card"}
+    letter:
+      subject: {te: "ఇంటి మ్యాపింగ్ సరిచేసి పెన్షన్ మంజూరు చేయమని విన్నపం", hi: "घर की मैपिंग ठीक करके पेंशन मंज़ूर करने हेतु निवेदन", en: "Request to correct household mapping and sanction my pension"}
+      body:
+        te: "నా ఇంటి రికార్డులో పెన్షన్ పొందుతున్న మరొక వ్యక్తి నమోదై ఉన్నారు. కానీ వారు ప్రస్తుతం మా ఇంట్లో నివసించడం లేదు, వేరే ఇంట్లో ఉంటున్నారు. ఈ కారణంగా నాకు పెన్షన్ అందడం లేదు. దయచేసి నా ఇంటి మ్యాపింగ్ సరిచేసి, నాకు అర్హత ఉన్న పెన్షన్ మంజూరు చేయగలరు."
+        hi: "मेरे घर के रिकॉर्ड में पेंशन पाने वाला एक और व्यक्ति दर्ज है। लेकिन वह अभी हमारे घर में नहीं रहते, दूसरे घर में रहते हैं। इसी कारण मुझे पेंशन नहीं मिल रही है। कृपया मेरे घर की मैपिंग ठीक करके मुझे मेरी पात्र पेंशन मंज़ूर करें।"
+        en: "Another person who receives a pension is recorded in my household. However, they do not live in our house; they live in a separate house. Because of this, I am not receiving my pension. Please correct my household mapping and sanction the pension I am eligible for."
+
+  - id: death_certificate
+    number: 2
+    when: {pension_type: widow, death_certificate: "no"}
+    title:
+      te: "మరణ ధృవీకరణ పత్రం లేదు"
+      hi: "मृत्यु प्रमाण पत्र नहीं है"
+      en: "Death certificate missing"
+    explain:
+      te: ["వితంతు పెన్షన్‌కి మీ భర్త మరణ ధృవీకరణ పత్రం తప్పనిసరి.", "అది లేకపోతే దరఖాస్తు ముందుకు వెళ్ళదు.", "ముందు ఆ పత్రం తీసుకోండి, తర్వాత పెన్షన్‌కి దరఖాస్తు చేయండి."]
+      hi: ["विधवा पेंशन के लिए पति का मृत्यु प्रमाण पत्र ज़रूरी है।", "इसके बिना आवेदन आगे नहीं बढ़ता।", "पहले यह प्रमाण पत्र बनवाइए, फिर पेंशन के लिए आवेदन कीजिए।"]
+      en: ["The widow pension needs your husband's death certificate.", "Without it the application does not move forward.", "Get the certificate first, then apply for the pension."]
+    say:
+      te: "నా భర్త మరణ ధృవీకరణ పత్రం కావాలి. దానికి ఏం చేయాలో చెప్పండి."
+      hi: "मुझे पति का मृत्यु प्रमाण पत्र चाहिए। इसके लिए क्या करना है, बताइए।"
+      en: "I need my husband's death certificate. Please tell me what to do for it."
+    documents:
+      - {te: "మీ ఆధార్ కార్డు", hi: "आपका आधार कार्ड", en: "Your Aadhaar card"}
+      - {te: "మీ భర్త ఆధార్ కార్డు", hi: "पति का आधार कार्ड", en: "Your husband's Aadhaar card"}
+      - {te: "ఆసుపత్రి పత్రాలు ఉంటే అవి", hi: "अस्पताल के कागज़, अगर हों", en: "Hospital papers, if any"}
+      - {te: "రేషన్ కార్డు", hi: "राशन कार्ड", en: "Ration card"}
+    letter:
+      subject: {te: "నా భర్త మరణ ధృవీకరణ పత్రం జారీ చేయమని విన్నపం", hi: "पति का मृत्यु प्रमाण पत्र जारी करने हेतु निवेदन", en: "Request to issue my husband's death certificate"}
+      body:
+        te: "నా భర్త మరణించారు. వితంతు పెన్షన్ దరఖాస్తు కోసం ఆయన మరణ ధృవీకరణ పత్రం అవసరం. దయచేసి ఆ పత్రం జారీ చేయడానికి సహాయం చేయగలరు, తర్వాత నా పెన్షన్ దరఖాస్తు ముందుకు తీసుకెళ్ళగలరు."
+        hi: "मेरे पति का निधन हो गया है। विधवा पेंशन आवेदन के लिए उनका मृत्यु प्रमाण पत्र आवश्यक है। कृपया यह प्रमाण पत्र जारी करने में सहायता करें और फिर मेरा पेंशन आवेदन आगे बढ़ाएँ।"
+        en: "My husband has passed away. His death certificate is required for my widow pension application. Please help issue the certificate and then take my pension application forward."
+
+  - id: aadhaar_seeding
+    number: 3
+    when: {aadhaar_linked: "no"}
+    title:
+      te: "బ్యాంక్ ఖాతాకి ఆధార్ లింక్ కాలేదు"
+      hi: "बैंक खाते से आधार नहीं जुड़ा"
+      en: "Aadhaar not linked to bank account"
+    explain:
+      te: ["పెన్షన్ డబ్బులు ఆధార్ ద్వారా బ్యాంకులో పడతాయి.", "మీ ఖాతాకి ఆధార్ లింక్ కాకపోతే, డబ్బులు పడవు.", "బ్యాంకుకి వెళ్ళి ఆధార్ లింక్ చేయించుకోండి."]
+      hi: ["पेंशन का पैसा आधार के ज़रिए बैंक में आता है।", "अगर खाते से आधार नहीं जुड़ा है, तो पैसा नहीं आता।", "बैंक जाकर आधार जुड़वाइए।"]
+      en: ["Pension money reaches the bank through Aadhaar.", "If your account is not linked to Aadhaar, the money does not arrive.", "Go to your bank and get Aadhaar linked."]
+    say:
+      te: "నా ఖాతాకి ఆధార్ లింక్ చేయండి. పెన్షన్ డబ్బులు పడటం లేదు."
+      hi: "मेरे खाते से आधार जोड़ दीजिए। पेंशन का पैसा नहीं आ रहा।"
+      en: "Please link my Aadhaar to my account. My pension money is not arriving."
+    documents:
+      - {te: "ఆధార్ కార్డు", hi: "आधार कार्ड", en: "Aadhaar card"}
+      - {te: "బ్యాంక్ పాస్‌బుక్", hi: "बैंक पासबुक", en: "Bank passbook"}
+      - {te: "ఆధార్‌కి లింక్ అయిన ఫోన్, ఉంటే", hi: "आधार से जुड़ा फ़ोन, अगर हो", en: "Phone linked to Aadhaar, if any"}
+    letter:
+      subject: {te: "నా బ్యాంక్ ఖాతాకి ఆధార్ లింక్ చేయమని విన్నపం", hi: "बैंक खाते से आधार जोड़ने हेतु निवेदन", en: "Request to link Aadhaar to my bank account"}
+      body:
+        te: "నా పెన్షన్ డబ్బులు నా ఖాతాలో జమ కావడం లేదు. నా ఖాతాకి ఆధార్ లింక్ కాలేదని తెలిసింది. దయచేసి నా ఖాతాకి ఆధార్ లింక్ చేసి, పెన్షన్ డబ్బులు జమ అయ్యేలా చూడగలరు."
+        hi: "मेरी पेंशन का पैसा मेरे खाते में जमा नहीं हो रहा है। पता चला है कि मेरे खाते से आधार नहीं जुड़ा है। कृपया मेरे खाते से आधार जोड़ें, ताकि पेंशन का पैसा जमा हो सके।"
+        en: "My pension money is not being credited to my account. I have learned that my account is not linked to Aadhaar. Please link Aadhaar to my account so the pension can be credited."
+
+  - id: age_not_reached
+    number: 4
+    when: {pension_type: old_age, age_ok: "no"}
+    title:
+      te: "వృద్ధాప్య పెన్షన్ వయసు ఇంకా రాలేదు"
+      hi: "वृद्धावस्था पेंशन की उम्र अभी नहीं हुई"
+      en: "Not yet old enough for old-age pension"
+    explain:
+      te: ["వృద్ధాప్య పెన్షన్‌కి అరవై ఏళ్ళు నిండి ఉండాలి.", "మీ వయసు ఇంకా అరవై రాలేదు కాబట్టి ఇప్పుడు ఇది రాదు.", "వేరే పెన్షన్‌కి మీకు అర్హత ఉందేమో సచివాలయంలో అడగండి."]
+      hi: ["वृद्धावस्था पेंशन के लिए साठ साल पूरे होने चाहिए।", "आपकी उम्र अभी साठ नहीं हुई, इसलिए यह पेंशन अभी नहीं मिलेगी।", "सचिवालय में पूछिए कि क्या आप किसी और पेंशन के पात्र हैं।"]
+      en: ["The old-age pension needs you to be sixty or older.", "You are not sixty yet, so this pension cannot start now.", "Ask at the secretariat whether you qualify for another pension."]
+    say:
+      te: "నాకు ఇంకే పెన్షన్‌కైనా అర్హత ఉందా? అరవై నిండాక ఎప్పుడు దరఖాస్తు చేయాలి?"
+      hi: "क्या मैं किसी और पेंशन का पात्र हूँ? साठ होने पर कब आवेदन करूँ?"
+      en: "Do I qualify for any other pension? When should I apply once I turn sixty?"
+    documents:
+      - {te: "ఆధార్ కార్డు", hi: "आधार कार्ड", en: "Aadhaar card"}
+      - {te: "వయసు చూపే పత్రం", hi: "उम्र दिखाने वाला कागज़", en: "Proof of age"}
+    letter:
+      subject: {te: "నాకు అర్హత ఉన్న పెన్షన్ వివరాలు తెలియజేయమని విన్నపం", hi: "मेरी पात्र पेंशन की जानकारी देने हेतु निवेदन", en: "Request for information on pensions I am eligible for"}
+      body:
+        te: "నేను వృద్ధాప్య పెన్షన్ గురించి అడిగాను. నా వయసు ఇంకా అరవై నిండలేదు. దయచేసి నాకు ఇప్పుడు అర్హత ఉన్న ఇతర పెన్షన్లు ఉంటే తెలియజేయండి, అలాగే అరవై నిండాక దరఖాస్తు ఎలా చేయాలో చెప్పండి."
+        hi: "मैंने वृद्धावस्था पेंशन के बारे में पूछा था। मेरी उम्र अभी साठ साल नहीं हुई है। कृपया बताएँ कि क्या मैं अभी किसी और पेंशन का पात्र हूँ, और साठ होने पर आवेदन कैसे करूँ।"
+        en: "I asked about the old-age pension. I am not yet sixty. Please tell me whether I am eligible for any other pension now, and how to apply once I turn sixty."
+
+  - id: ekyc_failure
+    number: 5
+    hint: ekyc
+    when: {fingerprint_ok: "no"}
+    title:
+      te: "వేలిముద్ర లేదా ఈకేవైసీ పడటం లేదు"
+      hi: "अंगूठा या ई-केवाईसी नहीं हो रहा"
+      en: "Fingerprint / eKYC failing"
+    explain:
+      te: ["వయసు పెరిగితే వేలిముద్రలు అరిగిపోయి మెషీన్‌లో పడకపోవచ్చు.", "ఇది మీ తప్పు కాదు.", "కంటి ముద్ర లేదా ముఖ గుర్తింపుతో చేయమని అడగండి. నడవలేకపోతే ఇంటికి వచ్చి చేయమని అడగండి."]
+      hi: ["उम्र बढ़ने पर अंगूठे के निशान घिस जाते हैं और मशीन पर नहीं लगते।", "यह आपकी गलती नहीं है।", "आँख की पहचान या चेहरे की पहचान से करने को कहिए। चल नहीं सकते तो घर आकर करने को कहिए।"]
+      en: ["With age, fingerprints wear down and the machine may not read them.", "This is not your fault.", "Ask them to use iris or face authentication. If you cannot walk, ask for a home visit."]
+    say:
+      te: "నా వేలిముద్ర పడటం లేదు. కంటి ముద్ర లేదా ముఖ గుర్తింపుతో చేయండి."
+      hi: "मेरा अंगूठा नहीं लगता। आँख या चेहरे की पहचान से कीजिए।"
+      en: "My fingerprint does not work. Please use iris or face authentication."
+    documents:
+      - {te: "ఆధార్ కార్డు", hi: "आधार कार्ड", en: "Aadhaar card"}
+      - {te: "పెన్షన్ ఐడీ లేదా పాత పెన్షన్ రసీదు, ఉంటే", hi: "पेंशन आईडी या पुरानी पेंशन रसीद, अगर हो", en: "Pension ID or an old pension receipt, if any"}
+    letter:
+      subject: {te: "వేలిముద్ర బదులు ఇతర గుర్తింపుతో పెన్షన్ ఇవ్వమని విన్నపం", hi: "अंगूठे के बजाय दूसरी पहचान से पेंशन देने हेतु निवेदन", en: "Request for alternative authentication for my pension"}
+      body:
+        te: "పెన్షన్ కోసం మెషీన్‌లో నా వేలిముద్ర పడటం లేదు. దీని వల్ల నా పెన్షన్ అందడం లేదు. దయచేసి కంటి ముద్ర, ముఖ గుర్తింపు లేదా ఇతర పద్ధతిలో గుర్తించి నా పెన్షన్ ఇవ్వగలరు. అవసరమైతే ఇంటి వద్దకు వచ్చి చేయగలరు."
+        hi: "पेंशन के लिए मशीन पर मेरा अंगूठा नहीं लगता। इस कारण मुझे पेंशन नहीं मिल रही। कृपया आँख की पहचान, चेहरे की पहचान या किसी और तरीके से पहचान करके मेरी पेंशन दें। ज़रूरत हो तो घर आकर करें।"
+        en: "My fingerprint is not read by the pension machine, so I am not receiving my pension. Please authenticate me by iris, face or another method and release my pension. If needed, please do this at my home."
+
+  - id: stopped_after_verification
+    number: 6
+    hint: reverification
+    when: {problem: stopped, office_said: [reverification, ineligible, none]}
+    title:
+      te: "పరిశీలన తర్వాత పెన్షన్ ఆపేశారు"
+      hi: "जांच के बाद पेंशन रोक दी गई"
+      en: "Pension stopped after re-verification"
+    explain:
+      te: ["ముందు వచ్చిన పెన్షన్ తనిఖీ తర్వాత ఆగిపోయింది.", "ఎందుకు ఆపారో రాతపూర్వకంగా అడిగే హక్కు మీకుంది.", "కారణం తప్పు అయితే, మళ్ళీ పరిశీలించమని అప్పీల్ చేయవచ్చు."]
+      hi: ["पहले मिलने वाली पेंशन जांच के बाद रुक गई है।", "आपको लिखित में कारण पूछने का अधिकार है।", "अगर कारण गलत है, तो दोबारा जांच के लिए अपील कर सकते हैं।"]
+      en: ["Your pension stopped after a verification.", "You have the right to ask for the reason in writing.", "If the reason is wrong, you can appeal for a fresh check."]
+    say:
+      te: "నా పెన్షన్ ఎందుకు ఆపారో రాతపూర్వకంగా ఇవ్వండి. మళ్ళీ పరిశీలించండి."
+      hi: "मेरी पेंशन क्यों रोकी, लिखित में दीजिए। दोबारा जांच कीजिए।"
+      en: "Please give me the reason in writing for stopping my pension, and check again."
+    documents:
+      - {te: "ఆధార్ కార్డు", hi: "आधार कार्ड", en: "Aadhaar card"}
+      - {te: "పాత పెన్షన్ రసీదు లేదా పెన్షన్ ఐడీ", hi: "पुरानी पेंशन रसीद या पेंशन आईडी", en: "Old pension receipt or pension ID"}
+      - {te: "రేషన్ కార్డు", hi: "राशन कार्ड", en: "Ration card"}
+    letter:
+      subject: {te: "నిలిపివేసిన పెన్షన్ కారణం తెలియజేసి, పునఃపరిశీలన చేయమని విన్నపం", hi: "रोकी गई पेंशन का कारण बताने और पुनः जांच हेतु निवेदन", en: "Request for the reason my pension was stopped, and re-verification"}
+      body:
+        te: "నాకు ఇంతకు ముందు పెన్షన్ వచ్చేది. పరిశీలన తర్వాత అది నిలిపివేయబడింది. దయచేసి నిలిపివేయడానికి కారణాన్ని రాతపూర్వకంగా తెలియజేయండి. నేను ఇప్పటికీ అర్హురాలిని/అర్హుడిని కాబట్టి, నా వివరాలు మళ్ళీ పరిశీలించి పెన్షన్ పునరుద్ధరించగలరు."
+        hi: "मुझे पहले पेंशन मिलती थी। जांच के बाद इसे रोक दिया गया। कृपया रोकने का कारण लिखित में बताएँ। मैं अभी भी पात्र हूँ, इसलिए कृपया मेरे विवरण की दोबारा जांच करके पेंशन फिर से शुरू करें।"
+        en: "I used to receive a pension. It was stopped after a verification. Please give me the reason in writing. As I am still eligible, please re-verify my details and restore my pension."
+
+  - id: transfer_after_move
+    number: 7
+    when: {moved: "yes"}
+    title:
+      te: "ఊరు మారారు, పెన్షన్ బదిలీ కావాలి"
+      hi: "जगह बदली, पेंशन ट्रांसफ़र चाहिए"
+      en: "Moved: pension needs transfer"
+    explain:
+      te: ["మీరు ఊరు లేదా ఇల్లు మారారు.", "మీ పెన్షన్ ఇంకా పాత సచివాలయంలోనే నమోదై ఉండొచ్చు.", "కొత్త ఊరి సచివాలయానికి పెన్షన్ బదిలీ చేయమని అడగండి."]
+      hi: ["आपने गांव या घर बदला है।", "आपकी पेंशन शायद अभी भी पुराने सचिवालय में दर्ज है।", "नए गांव के सचिवालय में पेंशन ट्रांसफ़र करने को कहिए।"]
+      en: ["You moved to another village or house.", "Your pension may still be registered at the old secretariat.", "Ask to transfer your pension to the secretariat where you live now."]
+    say:
+      te: "నేను ఈ ఊరికి మారాను. నా పెన్షన్‌ని ఈ సచివాలయానికి బదిలీ చేయండి."
+      hi: "मैं इस गांव में आ गई हूँ। मेरी पेंशन इस सचिवालय में ट्रांसफ़र कीजिए।"
+      en: "I have moved here. Please transfer my pension to this secretariat."
+    documents:
+      - {te: "ఆధార్ కార్డు, కొత్త చిరునామాతో ఉంటే మంచిది", hi: "आधार कार्ड, नए पते के साथ हो तो बेहतर", en: "Aadhaar card, ideally with the new address"}
+      - {te: "పాత పెన్షన్ ఐడీ లేదా రసీదు", hi: "पुरानी पेंशन आईडी या रसीद", en: "Old pension ID or receipt"}
+      - {te: "కొత్త చిరునామా రుజువు", hi: "नए पते का सबूत", en: "Proof of new address"}
+    letter:
+      subject: {te: "నా పెన్షన్‌ని ప్రస్తుత సచివాలయానికి బదిలీ చేయమని విన్నపం", hi: "मेरी पेंशन वर्तमान सचिवालय में ट्रांसफ़र करने हेतु निवेदन", en: "Request to transfer my pension to my current secretariat"}
+      body:
+        te: "నేను నా పాత ఊరు నుంచి ఇక్కడికి మారాను. నా పెన్షన్ ఇంకా పాత సచివాలయంలో నమోదై ఉంది. దయచేసి నా పెన్షన్‌ని ఈ సచివాలయానికి బదిలీ చేసి, ఇక్కడే అందేలా చూడగలరు."
+        hi: "मैं अपने पुराने गांव से यहाँ आ गई/गया हूँ। मेरी पेंशन अभी भी पुराने सचिवालय में दर्ज है। कृपया मेरी पेंशन इस सचिवालय में ट्रांसफ़र करें ताकि मुझे यहीं मिल सके।"
+        en: "I have moved here from my old village. My pension is still registered at the old secretariat. Please transfer my pension to this secretariat so that I receive it here."
+
+  - id: sadarem_certificate
+    number: 8
+    when: {pension_type: disability, sadarem_ok: "no"}
+    title:
+      te: "సదరం సర్టిఫికేట్ లేదు లేదా శాతం తక్కువ"
+      hi: "सदरम प्रमाण पत्र नहीं या प्रतिशत कम"
+      en: "SADAREM certificate missing or below 40%"
+    explain:
+      te: ["వికలాంగుల పెన్షన్‌కి సదరం సర్టిఫికేట్ అవసరం.", "సాధారణంగా అందులో వైకల్యం నలభై శాతం లేదా ఎక్కువ ఉండాలి.", "సర్టిఫికేట్ లేకపోతే దరఖాస్తు చేయండి. శాతం తప్పుగా వచ్చిందనుకుంటే మళ్ళీ పరీక్షించమని అడగండి."]
+      hi: ["विकलांग पेंशन के लिए सदरम प्रमाण पत्र चाहिए।", "आम तौर पर उसमें विकलांगता चालीस प्रतिशत या ज़्यादा होनी चाहिए।", "प्रमाण पत्र नहीं है तो आवेदन कीजिए। प्रतिशत गलत लगे तो दोबारा जांच को कहिए।"]
+      en: ["The disability pension needs a SADAREM certificate.", "Usually it must show 40% or more disability.", "If you don't have one, apply for it. If the percentage seems wrong, ask for a reassessment."]
+    say:
+      te: "నాకు సదరం సర్టిఫికేట్ కావాలి. లేదా నా వైకల్యం శాతం మళ్ళీ పరీక్షించండి."
+      hi: "मुझे सदरम प्रमाण पत्र चाहिए, या मेरी विकलांगता की दोबारा जांच कीजिए।"
+      en: "I need a SADAREM certificate, or please reassess my disability percentage."
+    documents:
+      - {te: "ఆధార్ కార్డు", hi: "आधार कार्ड", en: "Aadhaar card"}
+      - {te: "డాక్టర్ రిపోర్టులు, ఉంటే", hi: "डॉक्टर की रिपोर्ट, अगर हों", en: "Doctor's reports, if any"}
+      - {te: "పాత సదరం సర్టిఫికేట్, ఉంటే", hi: "पुराना सदरम प्रमाण पत्र, अगर हो", en: "Old SADAREM certificate, if any"}
+    letter:
+      subject: {te: "సదరం సర్టిఫికేట్ కోసం లేదా పునఃపరీక్ష కోసం విన్నపం", hi: "सदरम प्रमाण पत्र या पुनः जांच हेतु निवेदन", en: "Request for SADAREM certificate or reassessment"}
+      body:
+        te: "నేను వికలాంగుల పెన్షన్ కోసం అడుగుతున్నాను. నాకు సరైన సదరం సర్టిఫికేట్ లేదు లేదా అందులో శాతం తక్కువగా ఉంది. దయచేసి సదరం పరీక్షకు అవకాశం కల్పించి, నా పెన్షన్ దరఖాస్తు ముందుకు తీసుకెళ్ళగలరు."
+        hi: "मैं विकलांग पेंशन के लिए अनुरोध कर रहा/रही हूँ। मेरे पास सही सदरम प्रमाण पत्र नहीं है या उसमें प्रतिशत कम है। कृपया सदरम जांच का अवसर दें और मेरा पेंशन आवेदन आगे बढ़ाएँ।"
+        en: "I am requesting a disability pension. I do not have a valid SADAREM certificate, or it shows a lower percentage. Please arrange a SADAREM assessment and take my pension application forward."
+
+  - id: household_rule
+    number: 1
+    hint: mapping
+    when: {other_pensioner: "yes", other_lives_with_you: "yes"}
+    title:
+      te: "ఇంట్లో ఇప్పటికే ఒక పెన్షన్ ఉంది"
+      hi: "घर में पहले से एक पेंशन है"
+      en: "Household already has a pension"
+    explain:
+      te: ["మీతో పాటు ఉండే ఇంకొకరికి ఇప్పటికే పెన్షన్ వస్తోంది.", "సాధారణంగా ఒక ఇంటికి ఒక పెన్షన్ ఇస్తారు, కానీ కొన్ని రకాలకు మినహాయింపు ఉంటుంది.", "మీ పెన్షన్ రకానికి మినహాయింపు ఉందేమో సచివాలయంలో అడగండి."]
+      hi: ["आपके साथ रहने वाले किसी और को पहले से पेंशन मिलती है।", "आम तौर पर एक घर को एक पेंशन मिलती है, लेकिन कुछ प्रकारों में छूट होती है।", "सचिवालय में पूछिए कि क्या आपकी पेंशन के प्रकार में छूट है।"]
+      en: ["Someone who lives with you already gets a pension.", "Usually one pension is given per household, but some categories are exceptions.", "Ask at the secretariat whether your pension type is an exception."]
+    say:
+      te: "మా ఇంట్లో ఇంకొకరికి పెన్షన్ ఉంది. నా పెన్షన్ రకానికి మినహాయింపు ఉందా?"
+      hi: "हमारे घर में एक और व्यक्ति को पेंशन मिलती है। क्या मेरी पेंशन के प्रकार में छूट है?"
+      en: "Someone else in my house gets a pension. Is there an exception for my pension type?"
+    documents:
+      - {te: "ఆధార్ కార్డు", hi: "आधार कार्ड", en: "Aadhaar card"}
+      - {te: "రేషన్ కార్డు", hi: "राशन कार्ड", en: "Ration card"}
+    letter:
+      subject: {te: "నా పెన్షన్ అర్హత పరిశీలించమని విన్నపం", hi: "मेरी पेंशन पात्रता की जांच हेतु निवेदन", en: "Request to review my pension eligibility"}
+      body:
+        te: "మా ఇంట్లో మరొకరికి పెన్షన్ వస్తోంది. నా పెన్షన్ రకానికి ఈ నియమం నుంచి మినహాయింపు ఉంటే, దయచేసి నా అర్హతను పరిశీలించి పెన్షన్ మంజూరు చేయగలరు. లేకపోతే కారణాన్ని రాతపూర్వకంగా తెలియజేయండి."
+        hi: "हमारे घर में एक और व्यक्ति को पेंशन मिलती है। अगर मेरी पेंशन के प्रकार को इस नियम से छूट है, तो कृपया मेरी पात्रता जांचकर पेंशन मंज़ूर करें। अन्यथा कारण लिखित में बताएँ।"
+        en: "Another person in my household receives a pension. If my pension type is exempt from this rule, please review my eligibility and sanction my pension. Otherwise, please give me the reason in writing."
+
+# When no rule matches: ask for the written reason. Never guess.
+fallback:
+  id: ask_written_reason
+  number: 0
+  title:
+    te: "కారణం స్పష్టంగా లేదు"
+    hi: "कारण साफ़ नहीं है"
+    en: "Reason not clear yet"
+  explain:
+    te: ["మీరు చెప్పిన దాని ప్రకారం, సాధారణ కారణాలు ఏవీ సరిపోలేదు.", "అందుకే సచివాలయంలో కారణాన్ని రాతపూర్వకంగా అడగండి.", "ఆ కారణం తెలిశాక, మళ్ళీ నన్ను అడగండి."]
+    hi: ["आपकी बातों के अनुसार, कोई आम कारण मेल नहीं खाता।", "इसलिए सचिवालय में लिखित में कारण पूछिए।", "कारण पता चलने पर, मुझसे फिर पूछिए।"]
+    en: ["From what you told me, none of the common reasons fit.", "So ask the secretariat for the reason in writing.", "Once you know it, ask me again."]
+  say:
+    te: "నా పెన్షన్ ఎందుకు రావడం లేదో రాతపూర్వకంగా చెప్పండి."
+    hi: "मेरी पेंशन क्यों नहीं मिल रही, लिखित में बताइए।"
+    en: "Please tell me in writing why I am not getting my pension."
+  documents:
+    - {te: "ఆధార్ కార్డు", hi: "आधार कार्ड", en: "Aadhaar card"}
+    - {te: "రేషన్ కార్డు", hi: "राशन कार्ड", en: "Ration card"}
+    - {te: "బ్యాంక్ పాస్‌బుక్", hi: "बैंक पासबुक", en: "Bank passbook"}
+  letter:
+    subject: {te: "నా పెన్షన్ స్థితి మరియు కారణం తెలియజేయమని విన్నపం", hi: "मेरी पेंशन की स्थिति और कारण बताने हेतु निवेदन", en: "Request for the status of my pension and the reason"}
+    body:
+      te: "నాకు పెన్షన్ అందడం లేదు. దయచేసి నా పెన్షన్ ప్రస్తుత స్థితిని మరియు అది అందకపోవడానికి కారణాన్ని రాతపూర్వకంగా తెలియజేయగలరు."
+      hi: "मुझे पेंशन नहीं मिल रही है। कृपया मेरी पेंशन की वर्तमान स्थिति और न मिलने का कारण लिखित में बताएँ।"
+      en: "I am not receiving my pension. Please inform me in writing of the current status of my pension and the reason it is not being paid."
+
+# Complaint, used if there is no reply within 15 days. {subject} is filled in.
+complaint:
+  subject: {te: "పదిహేను రోజుల క్రితం ఇచ్చిన విన్నపానికి స్పందన లేదు", hi: "पंद्रह दिन पहले दिए गए निवेदन पर कोई जवाब नहीं", en: "No response to my request submitted 15 days ago"}
+  body:
+    te: "పదిహేను రోజుల క్రితం నేను \"{subject}\" అనే విన్నపం సచివాలయంలో ఇచ్చాను. ఇప్పటివరకు ఎలాంటి స్పందన రాలేదు. నా పెన్షన్ అందక నా కుటుంబం ఇబ్బంది పడుతోంది. దయచేసి వెంటనే చర్య తీసుకుని నాకు తెలియజేయగలరు."
+    hi: "पंद्रह दिन पहले मैंने सचिवालय में \"{subject}\" विषय पर निवेदन दिया था। अब तक कोई जवाब नहीं मिला। पेंशन न मिलने से मेरा परिवार परेशान है। कृपया तुरंत कार्रवाई करके मुझे सूचित करें।"
+    en: "Fifteen days ago I submitted a request at the secretariat titled \"{subject}\". I have received no response so far. My family is suffering without my pension. Please take action immediately and inform me."
+  to:
+    te: "మండల పరిషత్ అభివృద్ధి అధికారి (ఎంపీడీఓ) గారికి"
+    hi: "मंडल परिषद विकास अधिकारी (एमपीडीओ) को"
+    en: "To the Mandal Parishad Development Officer (MPDO)"
+
+letter_to:
+  te: "గ్రామ / వార్డు సచివాలయం, సంక్షేమ సహాయకులు గారికి"
+  hi: "ग्राम / वार्ड सचिवालय, कल्याण सहायक को"
+  en: "To the Welfare Assistant, Village / Ward Secretariat"

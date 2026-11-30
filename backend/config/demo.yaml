@@ -1,0 +1,31 @@
+# "Play demo case": our aunt's real situation, spoken by a second voice and sent through the real pipeline
+# (speech to text -> understanding -> rules). The demo answers whatever the app actually asks, so it is not
+# a recording of a fixed conversation.
+te:
+  opening: "నా భర్త రెండేళ్ళ క్రితం చనిపోయారు. నాకు పెన్షన్ రావడం లేదు. సచివాలయంలో అడిగితే, మా ఇంట్లో ఇప్పటికే ఒక పెన్షన్ ఉందని చెబుతున్నారు."
+  answers:
+    pension_type: "వితంతు పెన్షన్."
+    office_said: "మా ఇంట్లో ఇప్పటికే ఒక పెన్షన్ ఉంది, హౌస్ మ్యాపింగ్ అని చెప్పారు."
+    problem: "ఎప్పుడూ రాలేదు."
+    other_pensioner: "అవును, మా అత్తగారికి పెన్షన్ వస్తుంది."
+    other_lives_with_you: "లేదు, ఆవిడ మా బావగారి దగ్గర ఉంటుంది."
+    death_certificate: "అవును, సర్టిఫికేట్ ఉంది."
+    aadhaar_linked: "అవును, లింక్ అయింది."
+    fingerprint_ok: "అవును, పడుతుంది."
+    moved: "లేదు, మారలేదు."
+    sadarem_ok: "లేదు."
+    age_ok: "లేదు."
+hi:
+  opening: "मेरे पति दो साल पहले गुजर गए। मुझे पेंशन नहीं मिल रही। सचिवालय में पूछा तो कहते हैं कि घर में पहले से पेंशन है।"
+  answers:
+    pension_type: "विधवा पेंशन।"
+    office_said: "कहा कि घर में पहले से पेंशन है, हाउस मैपिंग।"
+    problem: "कभी नहीं मिली।"
+    other_pensioner: "हाँ, मेरी सास को पेंशन मिलती है।"
+    other_lives_with_you: "नहीं, वह मेरे देवर के साथ रहती हैं।"
+    death_certificate: "हाँ, सर्टिफिकेट है।"
+    aadhaar_linked: "हाँ, लिंक है।"
+    fingerprint_ok: "हाँ, लगता है।"
+    moved: "नहीं।"
+    sadarem_ok: "नहीं।"
+    age_ok: "नहीं।"

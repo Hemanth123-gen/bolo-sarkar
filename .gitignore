@@ -1,0 +1,12 @@
+node_modules/
+frontend/dist/
+frontend/public/vad/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+models/
+audio_cache/
+data/
+*.db
+.venv/

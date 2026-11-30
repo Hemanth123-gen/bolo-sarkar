@@ -1,0 +1,153 @@
+"""Turns what she said (Telugu or Hindi text) into facts, using keyword lists and fuzzy matching.
+
+No AI model: in our tests a local LLM took 7-14 s and got 1-4 of 10 facts right; keywords take well under 1 ms.
+The longest matching phrase wins. Short phrases (like "ఉంది", "है") only count as an answer to the
+question that was just asked, so they cannot set unrelated facts by accident.
+"""
+import unicodedata
+
+from rapidfuzz import fuzz
+
+from . import content
+
+CHOICE_MIN_CHARS = 4  # choice words ("విధవా", "सदरम") count anywhere in what she says
+FUZZY_MIN_CHARS = 8   # phrases at least this long may match with small spelling differences
+FUZZY_SCORE = 88
+EXACT_BONUS = 1000    # an exact phrase always beats a near-match
+
+
+ORDERED_BONUS = 500   # all words of the phrase present, in order, with other words between ("భర్త రెండేళ్ళ క్రితం చనిపోయారు")
+ORDERED_SPAN = 40     # ...but not too far apart
+
+
+def _is_vowel_sign(c: str) -> bool:
+    o = ord(c)
+    return 0x0C3E <= o <= 0x0C4C or 0x093E <= o <= 0x094C  # Telugu, Devanagari dependent vowel signs
+
+
+def normalize(text: str) -> str:
+    text = text.replace("‌", "").replace("‍", "").lower()
+    text = "".join(" " if unicodedata.category(c).startswith("P") else c for c in text)
+    # Speech recognition sometimes doubles a vowel sign ("లేదుూ", "అత్తగారికిీ"): keep the first one.
+    out = []
+    for c in text:
+        if out and _is_vowel_sign(c) and _is_vowel_sign(out[-1]):
+            continue
+        out.append(c)
+    text = " ".join("".join(out).split())
+    for wrong, right in content.lines().get("heard_as", {}).items():  # common mis-hearings, e.g. పెంచం -> పెన్షన్
+        text = text.replace(wrong, right)
+    return text
+
+
+def _in_order(text: str, words: list[str]) -> bool:
+    pos = start = text.find(words[0])
+    if pos < 0:
+        return False
+    for w in words[1:]:
+        pos = text.find(w, pos + 1)
+        if pos < 0:
+            return False
+    return pos - start <= ORDERED_SPAN + sum(map(len, words))
+
+
+def phrase_score(text: str, phrase: str, fuzzy: bool = True, ordered: bool = True) -> float:
+    """Score of the phrase in the text: exact matches beat near-matches, longer beats shorter; 0 if absent."""
+    p = normalize(phrase)
+    if not p:
+        return 0.0
+    if p in text:
+        return EXACT_BONUS + len(p)
+    words = p.split()
+    if fuzzy and ordered and len(words) >= 2 and _in_order(text, words):
+        return ORDERED_BONUS + len(p)
+    if fuzzy and len(p) >= FUZZY_MIN_CHARS and len(text) >= len(p) - 1 and fuzz.partial_ratio(p, text) >= FUZZY_SCORE:
+        return float(len(p))
+    return 0.0
+
+
+def best_match(text: str, phrases: list[str], min_chars: int = 0, fuzzy: bool = True, ordered: bool = True) -> float:
+    return max((phrase_score(text, p, fuzzy, ordered) for p in phrases if len(normalize(p)) >= min_chars), default=0.0)
+
+
+def _leading_answer(norm: str, lang: str) -> str | None:
+    """People answer yes/no first: "లేదు, ఆవిడ ..." / "नहीं, वह ...". The first word decides."""
+    first = norm.split()[0]
+    words = content.lines()
+    if first in {normalize(w) for w in words["no_words"][lang] if " " not in w}:
+        return "no"
+    if first in {normalize(w) for w in words["yes_words"][lang] if " " not in w}:
+        return "yes"
+    return None
+
+
+def is_filler(text: str, lang: str) -> bool:
+    """True if she only hummed or made thinking sounds ("హ్మ్", "ఆ", "हम्म"), or nothing readable was heard."""
+    norm = normalize(text)
+    letters = [c for c in norm if not c.isspace()]
+    if len(letters) <= 1:
+        return True
+    fillers = {normalize(f) for f in content.lines()["fillers"][lang]}
+    return all(word in fillers for word in norm.split())
+
+
+def detect_command(text: str, lang: str) -> str | None:
+    norm = normalize(text)
+    if not norm:
+        return None
+    # Thanks / "I'll handle it" / "don't talk" count anywhere, even inside a long sentence (exact words only).
+    if best_match(norm, content.lines()["end_phrases"][lang], fuzzy=False) > 0:
+        return "end"
+    if len(norm.split()) > 4:  # other commands are short; long answers are not commands
+        return None
+    for command, phrases in content.lines()["commands"].items():
+        if best_match(norm, phrases[lang]) > 0:
+            return command
+    return None
+
+
+def extract(text: str, lang: str, asked: str | None = None) -> dict[str, str]:
+    """Return {fact: value} for everything recognisable in the text."""
+    norm = normalize(text)
+    found: dict[str, str] = {}
+    if not norm:
+        return found
+    for name, fact in content.facts().items():
+        if name == asked:
+            min_chars, fuzzy = 0, True
+        elif fact["kind"] == "choice":
+            min_chars, fuzzy = CHOICE_MIN_CHARS, True
+        else:  # a yes/no fact she was not asked about: only a long, exact phrase counts
+            min_chars, fuzzy = 9, False
+        if name == asked and fact["kind"] == "yesno" and (lead := _leading_answer(norm, lang)):
+            found[name] = lead
+            continue
+        ordered = fact["kind"] == "choice"  # loose word order only for choices, never for yes/no
+        scores = {value: best_match(norm, words.get(lang, []), min_chars, fuzzy, ordered) for value, words in fact["values"].items()}
+        value, score = max(scores.items(), key=lambda kv: kv[1])
+        if score > 0:
+            found[name] = value
+    if asked and asked not in found:
+        answer = _generic_answer(norm, lang)
+        fact = content.facts()[asked]
+        if answer == "unknown":
+            found[asked] = fact.get("unknown_means", "unknown")
+        elif answer and fact["kind"] == "yesno":
+            found[asked] = answer
+        elif answer and fact.get(f"{answer}_means"):
+            found[asked] = fact[f"{answer}_means"]
+    return found
+
+
+def _generic_answer(norm: str, lang: str) -> str | None:
+    words = content.lines()
+    unknown = best_match(norm, words["unknown_words"][lang])
+    no = best_match(norm, words["no_words"][lang])
+    yes = best_match(norm, words["yes_words"][lang])
+    if unknown and unknown >= no:
+        return "unknown"
+    if no:  # a negation anywhere ("రావడం లేదు", "नहीं है") outweighs a yes-word
+        return "no"
+    if yes:
+        return "yes"
+    return None

@@ -1,0 +1,177 @@
+"""End-to-end conversation tests (text in, diagnosis out) for all 8 reasons, in Telugu and Hindi.
+
+Run: docker compose run --rm bolo-sarkar python -m pytest -q tests
+"""
+import pytest
+
+from app.conversation import Conversation
+
+
+def run(lang: str, opening: str, answers: dict[str, str]) -> tuple[str, int, Conversation]:
+    convo = Conversation(lang)
+    convo.greet()
+    reply = convo.hear(opening)
+    steps = 0
+    while reply.result is None and steps < 15:
+        assert reply.asking, f"no question and no result after: {reply.lines}"
+        reply = convo.hear(answers[reply.asking])
+        steps += 1
+    assert reply.result, "never reached a diagnosis"
+    return reply.result["reason_id"], steps, convo
+
+
+TE_DEFAULT = {
+    "pension_type": "వితంతు పెన్షన్", "office_said": "ఏమీ చెప్పలేదు", "problem": "ఎప్పుడూ రాలేదు",
+    "other_pensioner": "లేదు", "other_lives_with_you": "లేదు", "death_certificate": "అవును ఉంది",
+    "aadhaar_linked": "అవును", "fingerprint_ok": "అవును", "moved": "లేదు", "sadarem_ok": "అవును ఉంది", "age_ok": "అవును",
+}
+HI_DEFAULT = {
+    "pension_type": "विधवा पेंशन", "office_said": "कुछ नहीं बताया", "problem": "कभी नहीं मिली",
+    "other_pensioner": "नहीं", "other_lives_with_you": "नहीं", "death_certificate": "हाँ है",
+    "aadhaar_linked": "हाँ", "fingerprint_ok": "हाँ", "moved": "नहीं", "sadarem_ok": "हाँ है", "age_ok": "हाँ",
+}
+
+
+def test_aunt_case_telugu_in_one_breath():
+    """The real case: everything said in the first sentence, so no question is needed beyond where they live."""
+    reason, steps, _ = run("te",
+        "నా భర్త చనిపోయారు. నాకు పెన్షన్ రావడం లేదు. మా ఇంట్లో ఇప్పటికే ఒక పెన్షన్ ఉందని చెప్పారు. మా అత్తగారికి పెన్షన్ వస్తుంది కానీ ఆవిడ మా బావగారి దగ్గర ఉంటుంది.",
+        TE_DEFAULT)
+    assert reason == "mapping_correction"
+    assert steps <= 1
+
+
+def test_aunt_case_telugu_step_by_step():
+    answers = {**TE_DEFAULT, "other_pensioner": "అవును, మా అత్తగారికి పెన్షన్ వస్తుంది", "other_lives_with_you": "లేదు, ఆవిడ మా బావగారి దగ్గర ఉంటుంది"}
+    reason, steps, _ = run("te", "నా భర్త చనిపోయారు, పెన్షన్ రావడం లేదు", answers)
+    assert reason == "mapping_correction"
+    assert steps <= 4
+
+
+def test_aunt_case_hindi():
+    answers = {**HI_DEFAULT, "other_pensioner": "हाँ, मेरी सास को पेंशन मिलती है", "other_lives_with_you": "नहीं, वह देवर के साथ रहती हैं"}
+    reason, _, _ = run("hi", "मेरे पति गुजर गए। पेंशन नहीं मिल रही। कहते हैं घर में पहले से पेंशन है।", answers)
+    assert reason == "mapping_correction"
+
+
+@pytest.mark.parametrize("lang,defaults,opening,overrides,expected", [
+    ("te", TE_DEFAULT, "నా భర్త చనిపోయారు", {"death_certificate": "లేదు, సర్టిఫికేట్ లేదు"}, "death_certificate"),
+    ("te", TE_DEFAULT, "నా భర్త చనిపోయారు", {"aadhaar_linked": "లేదు, లింక్ కాలేదు"}, "aadhaar_seeding"),
+    ("te", TE_DEFAULT, "నాకు వృద్ధాప్య పెన్షన్ కావాలి", {"pension_type": "వృద్ధాప్య", "age_ok": "లేదు, ఇంకా అరవై రాలేదు"}, "age_not_reached"),
+    ("te", TE_DEFAULT, "వృద్ధాప్య పెన్షన్. వేలిముద్ర పడటం లేదు అన్నారు", {"fingerprint_ok": "లేదు, పడటం లేదు"}, "ekyc_failure"),
+    ("te", TE_DEFAULT, "వృద్ధాప్య పెన్షన్ ముందు వచ్చేది, ఇప్పుడు ఆగిపోయింది", {"office_said": "సర్వే చేసి ఆపేశారు", "problem": "ఆగిపోయింది"}, "stopped_after_verification"),
+    ("te", TE_DEFAULT, "నా భర్త చనిపోయారు", {"moved": "అవును, వేరే ఊరికి వచ్చాను"}, "transfer_after_move"),
+    ("te", TE_DEFAULT, "నాకు వికలాంగుల పెన్షన్ కావాలి", {"sadarem_ok": "లేదు, సదరం లేదు"}, "sadarem_certificate"),
+    ("te", TE_DEFAULT, "నా భర్త చనిపోయారు", {}, "ask_written_reason"),
+    ("hi", HI_DEFAULT, "मेरे पति नहीं रहे", {"death_certificate": "नहीं, सर्टिफिकेट नहीं"}, "death_certificate"),
+    ("hi", HI_DEFAULT, "पति गुजर गए", {"aadhaar_linked": "नहीं, लिंक नहीं"}, "aadhaar_seeding"),
+    ("hi", HI_DEFAULT, "वृद्धावस्था पेंशन चाहिए", {"pension_type": "वृद्धावस्था", "age_ok": "नहीं, साठ नहीं"}, "age_not_reached"),
+    ("hi", HI_DEFAULT, "बुढ़ापा पेंशन, अंगूठा नहीं लगता", {"fingerprint_ok": "नहीं लगता"}, "ekyc_failure"),
+    ("hi", HI_DEFAULT, "वृद्धावस्था पेंशन पहले मिलती थी अब रुक गई", {"office_said": "जांच के बाद रोक दी", "problem": "रुक गई"}, "stopped_after_verification"),
+    ("hi", HI_DEFAULT, "पति नहीं रहे", {"moved": "हाँ, दूसरे गांव आ गए"}, "transfer_after_move"),
+    ("hi", HI_DEFAULT, "विकलांग पेंशन चाहिए", {"sadarem_ok": "नहीं, सदरम नहीं"}, "sadarem_certificate"),
+])
+def test_each_reason(lang, defaults, opening, overrides, expected):
+    reason, steps, _ = run(lang, opening, {**defaults, **overrides})
+    assert reason == expected
+    assert steps <= 10
+
+
+def test_unclear_answer_is_asked_again_once_then_skipped():
+    convo = Conversation("te")
+    convo.hear("నా భర్త చనిపోయారు")
+    asked = convo.asking
+    first = convo.hear("అమ్మో")           # not an answer
+    assert first.asking == asked          # asked again, in simpler words
+    second = convo.hear("అమ్మో")
+    assert second.asking != asked or second.result  # moved on, not asked a third time
+
+
+def _finished(lang: str) -> Conversation:
+    convo = Conversation(lang)
+    answers = TE_DEFAULT if lang == "te" else HI_DEFAULT
+    reply = convo.hear("నా భర్త చనిపోయారు" if lang == "te" else "मेरे पति नहीं रहे")
+    while not reply.result:
+        reply = convo.hear(answers[reply.asking])
+    return convo
+
+
+@pytest.mark.parametrize("lang,text", [
+    ("te", "ధన్యవాదాలు"), ("te", "థాంక్యూ అమ్మా"), ("te", "సరే సరే"), ("hi", "धन्यवाद"), ("hi", "शुक्रिया जी"), ("hi", "ठीक है"),
+])
+def test_thanks_after_answer_ends_politely_not_restart(lang, text):
+    convo = _finished(lang)
+    reply = convo.hear(text)
+    assert reply.command == "end"
+    assert convo.result is not None  # the answer and letter stay
+
+
+def test_new_problem_after_answer_starts_new_case():
+    convo = _finished("te")
+    reply = convo.hear("ఇప్పుడు నాకు వికలాంగుల పెన్షన్ గురించి అడగాలి")
+    assert reply.command != "end" and convo.facts.get("pension_type") == "disability"
+
+
+@pytest.mark.parametrize("lang,text", [
+    ("te", "నేను చూసుకుంటాలే నువ్వు ఇంకేం మాట్లాడకు నేను వెనక్కి వెళ్తున్నా"),
+    ("te", "సరే ఇక చాలు"),
+    ("hi", "बस करो मैं देख लूँगी"),
+    ("hi", "मैं वापस जा रही हूँ"),
+])
+def test_stop_phrases_mid_conversation(lang, text):
+    convo = Conversation(lang)
+    convo.hear("నా భర్త చనిపోయారు" if lang == "te" else "मेरे पति नहीं रहे")
+    reply = convo.hear(text)
+    assert reply.command == "end" and reply.result is None
+
+
+def test_normal_answers_are_not_mistaken_for_goodbye():
+    for lang, text in [("te", "అవును, మా అత్తగారికి పెన్షన్ వస్తుంది"), ("te", "లేదు, వేరే ఊరికి వెళ్ళలేదు"),
+                       ("hi", "मैं सचिवालय गई थी"), ("hi", "हाँ, सास को पेंशन मिलती है")]:
+        assert Conversation(lang).hear(text).command != "end"
+
+
+@pytest.mark.parametrize("lang,text", [
+    ("te", ""), ("te", "హ్మ్"), ("te", "ఓ"), ("te", "హ్మ్మ్ ఆ"), ("te", "ఉమ్"),
+    ("hi", ""), ("hi", "हम्म"), ("hi", "ओ"), ("hi", "हा"), ("hi", "उम्म अं"),
+])
+def test_humming_is_ignored_and_not_counted(lang, text):
+    convo = Conversation(lang)
+    convo.hear("నా భర్త చనిపోయారు" if lang == "te" else "मेरे पति नहीं रहे")
+    asked, facts = convo.asking, dict(convo.facts)
+    reply = convo.hear(text)
+    assert reply.command == "ignore" and reply.lines == []
+    assert convo.asking == asked and convo.facts == facts and asked not in convo.reprompted
+
+
+@pytest.mark.parametrize("lang,text,expected", [
+    ("hi", "नहीं वह मेरे देबर के साथ रहती है", "no"),     # real mis-hearing from our voice test
+    ("hi", "हाँ, मेरे साथ रहती हैं", "yes"),
+    ("te", "లేదు, ఆవిడ మా దగ్గర ఉండదు, మరిది దగ్గర ఉంటుంది", "no"),
+    ("te", "అవును, మాతోనే ఉంటుంది", "yes"),
+])
+def test_yes_no_decided_by_first_word(lang, text, expected):
+    convo = Conversation(lang)
+    convo.facts = {"pension_type": "widow", "office_said": "mapping", "other_pensioner": "yes"}
+    convo.next_step()
+    assert convo.asking == "other_lives_with_you"
+    convo.hear(text)
+    assert convo.facts["other_lives_with_you"] == expected
+
+
+@pytest.mark.parametrize("lang,text", [("te", "హా"), ("te", "అవును"), ("hi", "हाँ"), ("hi", "हां")])
+def test_short_yes_is_not_filler(lang, text):
+    convo = Conversation(lang)
+    convo.hear("నా భర్త చనిపోయారు" if lang == "te" else "मेरे पति नहीं रहे")
+    convo.hear("ఏమీ చెప్పలేదు" if lang == "te" else "कुछ नहीं बताया")  # now a yes/no question is asked
+    assert convo.hear(text).command != "ignore"
+
+
+def test_voice_commands():
+    convo = Conversation("te")
+    convo.greet()
+    convo.hear("నా భర్త చనిపోయారు")
+    again = convo.hear("మళ్ళీ చెప్పండి")
+    assert again.command == "repeat" and again.lines == convo.last_lines
+    assert convo.hear("ఆపండి").command == "stop"
+    assert convo.hear("మొదటి నుంచి").command == "restart" and convo.facts == {}

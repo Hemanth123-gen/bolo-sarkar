@@ -1,0 +1,86 @@
+# Fixed spoken lines. Every line is turned into audio at build time, so it plays instantly.
+
+greeting:
+  te: "నమస్కారం. నేను బోలో సర్కార్. మీ పెన్షన్ సమస్య ఏమిటో మీ మాటల్లో చెప్పండి."
+  hi: "नमस्ते। मैं बोलो सरकार हूँ। अपनी पेंशन की समस्या अपने शब्दों में बताइए।"
+  en: "Hello, I am Bolo-Sarkar. Tell me your pension problem in your own words."
+didnt_hear:
+  te: "క్షమించండి, నాకు వినిపించలేదు. ఇంకొక్కసారి చెప్పండి."
+  hi: "माफ़ कीजिए, मुझे सुनाई नहीं दिया। एक बार फिर बोलिए।"
+  en: "Sorry, I didn't hear that. Please say it once more."
+thinking_done:
+  te: "సరే, అర్థమైంది."
+  hi: "ठीक है, समझ गया।"
+  en: "Okay, I understand."
+documents_intro:
+  te: "ఈ పత్రాలు తీసుకెళ్ళండి."
+  hi: "ये कागज़ साथ ले जाइए।"
+  en: "Take these documents with you."
+say_intro:
+  te: "సచివాలయంలో ఇలా అడగండి."
+  hi: "सचिवालय में ऐसे कहिए।"
+  en: "At the secretariat, say this."
+closing:
+  te: "మీ దరఖాస్తు లేఖ తెర మీద సిద్ధంగా ఉంది. ప్రింట్ తీసి సచివాలయంలో ఇవ్వండి. పదిహేను రోజుల్లో స్పందన రాకపోతే, ఫిర్యాదు లేఖ కూడా సిద్ధంగా ఉంది."
+  hi: "आपका आवेदन पत्र स्क्रीन पर तैयार है। प्रिंट निकालकर सचिवालय में दीजिए। पंद्रह दिन में जवाब न मिले, तो शिकायत पत्र भी तैयार है।"
+  en: "Your request letter is ready on screen. Print it and hand it in at the secretariat. If there is no reply in 15 days, a complaint letter is also ready."
+goodbye_done:   # after the answer was given
+  te: "సరే. మీకు సహాయం చేయడం ఆనందంగా ఉంది. మీ లేఖ తెర మీద ఉంది. ఎప్పుడైనా మళ్ళీ రండి."
+  hi: "ठीक है। आपकी मदद करके अच्छा लगा। आपका पत्र स्क्रीन पर है। कभी भी फिर आइए।"
+  en: "Okay. Glad I could help. Your letter is on screen. Come back any time."
+goodbye:        # she stopped before the answer
+  te: "సరే, ఆపేస్తున్నాను. ఎప్పుడైనా మైక్ నొక్కి మళ్ళీ మొదలుపెట్టవచ్చు."
+  hi: "ठीक है, रुक रहा हूँ। कभी भी माइक दबाकर फिर शुरू कर सकते हैं।"
+  en: "Okay, I'll stop. Tap the mic any time to start again."
+restart:
+  te: "సరే, మొదటి నుంచి మొదలుపెడదాం. మీ సమస్య చెప్పండి."
+  hi: "ठीक है, शुरू से शुरू करते हैं। अपनी समस्या बताइए।"
+  en: "Okay, let's start again. Tell me your problem."
+
+# Common ways speech recognition mis-writes key words (found by testing). Replaced before matching.
+heard_as:
+  "పెంచం": "పెన్షన్"
+  "పెన్షం": "పెన్షన్"
+  "పెన్ంచం": "పెన్షన్"
+  "పెంచన్": "పెన్షన్"
+  "పెంషన్": "పెన్షన్"
+  "బాబగారి": "బావగారి"
+  "पेशल": "पेंशन"
+  "पेंशल": "पेंशन"
+  "पेशन": "पेंशन"
+  "देबर": "देवर"
+
+# Words that mean yes / no in any yes-no question (used after the question's own phrases).
+yes_words:
+  te: [అవును, ఔను, అవునండి, అవునమ్మా, ఉంది, ఉన్నాయి, ఉన్నారు, వస్తుంది, వస్తోంది, వచ్చేది, అయింది, పడుతుంది, హా, హాఁ, సరే, ఉంటారు, ఉంటుంది, ఎక్కువ, మారాను, మారాము, దాటింది]
+  hi: [हाँ, हां, जी हाँ, जी, है, हैं, मिलती है, मिलती थी, लगता है, ठीक है, ज़्यादा, ज्यादा, बदला, आ गए]
+no_words:
+  te: [లేదు, లేవు, లేదండి, లేరు, కాదు, కాలేదు, రాదు, రాలేదు, పడదు, పడటం లేదు, తక్కువ, మారలేదు, వేరే, లేదమ్మా]
+  hi: [नहीं, नही, ना, नहीं है, कम, अलग]
+unknown_words:
+  te: [తెలియదు, తెలీదు, గుర్తు లేదు, ఏమో]
+  hi: [पता नहीं, नहीं पता, मालूम नहीं, याद नहीं]
+
+# Humming and thinking sounds. If she says only these, the app ignores it and keeps listening silently.
+# (Not "హా" / "हाँ": those mean yes.)
+fillers:
+  te: [హ్మ్, హ్మ్మ్, హ్మ్మ్మ్, హమ్, హం, హుం, హూ, హు, హ్, మ్, మ్మ్, మ్మ్మ్, ఉం, ఉమ్, ఉమ్మ్, ఊ, ఊం, ఆ, ఆఁ, ఆం, అం, అమ్, ఎ, ఏ, ఏం, ఓ, ఓహ్, అ, ఉ, ఇ, ఈ]
+  hi: [हा, हम्म, हम्, हम, हूं, हूँ, हुं, उम्म, उम, उं, अं, आं, ऊं, ऊँ, म्म, म, ए, अ, आ, ओ, ओह, उ, ई, इ]
+
+# She is done: thanks, goodbye, "I'll handle it", "don't talk", "I'm going back". Recognised anywhere in a
+# sentence, at any moment. The app says one polite line and stops listening.
+end_phrases:
+  te: [ధన్యవాదాలు, ధన్యవాదములు, ధన్యవాదమ్ములు, థాంక్యూ, థాంక్స్, థ్యాంక్యూ, థ్యాంక్స్, బై బై, ఇక చాలు, చాలు చాలు, నేను చూసుకుంటా, నేను చూసుకుంటాను, నేను చూసుకుంటాలే, ఇంకేం మాట్లాడకు, మాట్లాడకు, మాట్లాడొద్దు, వెనక్కి వెళ్తున్నా, వెనక్కి వెళ్తున్నాను, ఇక వెళ్తాను]
+  hi: [धन्यवाद, शुक्रिया, थैंक यू, थैंक्यू, थैंक्स, बाय बाय, अलविदा, बस हो गया, बस करो, मत बोलो, चुप रहो, मैं देख लूँगी, मैं देख लूंगी, मैं देख लूँगा, मैं देख लूंगा, मैं जा रही हूँ, मैं जा रहा हूँ, मैं वापस जा रही, मैं वापस जा रहा, अब जाती हूँ, अब जाता हूँ]
+
+# Voice commands work at any moment.
+commands:
+  repeat:
+    te: [మళ్ళీ చెప్పండి, మళ్ళీ చెప్పు, ఇంకోసారి చెప్పండి, అర్థం కాలేదు]
+    hi: [फिर से बोलिए, फिर से बोलो, दोबारा बोलिए, समझ नहीं आया]
+  restart:
+    te: [మొదటి నుంచి, మళ్ళీ మొదలు, కొత్తగా మొదలు]
+    hi: [शुरू से, फिर से शुरू, नए सिरे से]
+  stop:
+    te: [ఆపు, ఆపండి, ఆగండి]
+    hi: [रुको, रुकिए, बंद करो]
