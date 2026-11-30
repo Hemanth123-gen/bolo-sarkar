@@ -2,6 +2,8 @@ import { useState } from "react";
 import { type Lang, en, t } from "../i18n";
 import type { Result } from "../useVoice";
 
+// Order matters for someone who reads slowly: why → what to say → what to carry → the letter. The longer
+// explanation is still one tap away (and was already spoken aloud).
 export default function ResultCard({ lang, result, onNew }: { lang: Lang; result: Result; onNew: () => void }) {
   const [ticked, setTicked] = useState<boolean[]>(() => result.documents.map(() => false));
   return (
@@ -14,12 +16,6 @@ export default function ResultCard({ lang, result, onNew }: { lang: Lang; result
           <p className="en">{result.title.en}</p>
         </div>
       </div>
-
-      <ol className="explain">
-        {result.explain.map((l, i) => (
-          <li key={i}><p>{l.text}</p><p className="en">{l.en}</p></li>
-        ))}
-      </ol>
 
       <div className="say">
         <div className="eyebrow">{t("whatToSay", lang)}<span className="en">{en("whatToSay")}</span></div>
@@ -41,8 +37,22 @@ export default function ResultCard({ lang, result, onNew }: { lang: Lang; result
       </div>
 
       <div className="result-actions">
-        <a className="btn btn-primary" href="#/letter"><span>{t("letter", lang)}</span><small>{en("letter")}</small></a>
-        <a className="btn" href="#/complaint"><span>{t("complaint", lang)}</span><small>{en("complaint")}</small></a>
+        <a className="btn btn-primary btn-big" href="#/letter">
+          <span>📄 {t("letter", lang)}</span><small>{en("letter")}</small>
+        </a>
+        <a className="btn btn-big" href="#/complaint"><span>{t("complaint", lang)}</span><small>{en("complaint")}</small></a>
+      </div>
+
+      <details className="why">
+        <summary>{t("whyLong", lang)}<span className="en">{en("whyLong")}</span></summary>
+        <ol className="explain">
+          {result.explain.map((l, i) => (
+            <li key={i}><p>{l.text}</p><p className="en">{l.en}</p></li>
+          ))}
+        </ol>
+      </details>
+
+      <div className="result-foot">
         <button className="btn btn-quiet" onClick={onNew}><span>{t("newCase", lang)}</span><small>{en("newCase")}</small></button>
       </div>
     </section>

@@ -4,7 +4,6 @@ import { useVoice } from "./useVoice";
 import Talk from "./screens/Talk";
 import Letter from "./screens/Letter";
 import Conversations from "./screens/Conversations";
-import HistoryPanel from "./screens/HistoryPanel";
 
 type Route = "talk" | "letter" | "complaint" | "conversations";
 const routeFromHash = (): Route => {
@@ -12,17 +11,39 @@ const routeFromHash = (): Route => {
   return h === "letter" || h === "complaint" || h === "conversations" ? h : "talk";
 };
 
+export const LANGS: { id: Lang; label: string }[] = [
+  { id: "te", label: "తెలుగు" }, { id: "hi", label: "हिन्दी" }, { id: "en", label: "English" },
+];
+
 function loadLang(): Lang {
-  try { return (localStorage.getItem("lang") as Lang) === "hi" ? "hi" : "te"; } catch { return "te"; }
+  try {
+    const saved = localStorage.getItem("lang");
+    return saved === "hi" || saved === "en" ? saved : "te";
+  } catch { return "te"; }
 }
 
 export default function App() {
   const [lang, setLang] = useState<Lang>(loadLang);
   const [route, setRoute] = useState<Route>(routeFromHash);
-  // English helper lines are off by default: Telugu screen = all Telugu. Judges can switch them on.
-  const [showEn, setShowEn] = useState(() => { try { return localStorage.getItem("showEn") === "1"; } catch { return false; } });
-  useEffect(() => { try { localStorage.setItem("showEn", showEn ? "1" : "0"); } catch { /* fine */ } }, [showEn]);
   const voice = useVoice(lang);
+  const [askLang, setAskLang] = useState<Lang | null>(null);
+
+  // Switching language clears the answer, so ask first whenever there is something to lose.
+  const chooseLang = (l: Lang) => {
+    if (l === lang) return;
+    if (voice.result || voice.status !== "idle") setAskLang(l);
+    else setLang(l);
+  };
+  const confirmLang = () => {
+    if (askLang) { setLang(askLang); if (route !== "talk" && route !== "conversations") location.hash = "#/"; }
+    setAskLang(null);
+  };
+
+  // The letter page has its own microphone for the form: never let the conversation keep listening behind it.
+  useEffect(() => {
+    if ((route === "letter" || route === "complaint") && voice.status !== "idle") voice.stop();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [route]);
 
   useEffect(() => {
     const onHash = () => setRoute(routeFromHash());
@@ -35,7 +56,8 @@ export default function App() {
   }, [lang]);
 
   return (
-    <div className={`app lang-${lang} ${showEn ? "show-en" : "no-en"}`}>
+    // Each screen is in one language only: English is its own choice, not captions under the others.
+    <div className={`app lang-${lang} no-en`}>
       <header className="topbar no-print">
         <a className="brand" href="#/" aria-label={en("appName")}>
           <span className="brand-mark" aria-hidden="true">
@@ -48,25 +70,41 @@ export default function App() {
         </a>
         <nav className="top-actions">
           <div className="seg" role="radiogroup" aria-label="Language">
-            <button role="radio" aria-checked={lang === "te"} className={lang === "te" ? "on" : ""} onClick={() => setLang("te")}>తెలుగు</button>
-            <button role="radio" aria-checked={lang === "hi"} className={lang === "hi" ? "on" : ""} onClick={() => setLang("hi")}>हिन्दी</button>
+            {LANGS.map((l) => (
+              <button key={l.id} role="radio" aria-checked={lang === l.id} className={`lang-btn-${l.id} ${lang === l.id ? "on" : ""}`}
+                onClick={() => chooseLang(l.id)}>{l.label}</button>
+            ))}
           </div>
-          <button className={`en-toggle ${showEn ? "on" : ""}`} aria-pressed={showEn} onClick={() => setShowEn((v) => !v)}
-            title={t("englishToggle", lang)} aria-label={`${t("englishToggle", lang)} (English captions)`}>EN</button>
           <a className={`navlink ${route === "conversations" ? "active" : ""}`} href="#/conversations">
             <span>{t("conversations", lang)}</span><small>{en("conversations")}</small>
           </a>
         </nav>
       </header>
 
-      <div className={`layout ${route === "talk" ? "with-history" : ""}`}>
+      <div className="layout">
         <main className="main">
           {route === "talk" && <Talk lang={lang} voice={voice} />}
           {(route === "letter" || route === "complaint") && <Letter lang={lang} result={voice.result} kind={route} />}
           {route === "conversations" && <Conversations lang={lang} />}
         </main>
-        {route === "talk" && <HistoryPanel lang={lang} refreshKey={voice.result} />}
       </div>
+
+      {askLang && (
+        <div className="modal-back no-print" role="dialog" aria-modal="true" aria-labelledby="ask-lang-title">
+          <div className={`modal lang-${askLang}`}>
+            <h2 id="ask-lang-title">{t("switchTitle", askLang)}</h2>
+            <p>{t("switchBody", askLang)}</p>
+            <div className="modal-actions">
+              <button className="btn btn-primary btn-big" onClick={confirmLang}>
+                <span>{t("yesSwitch", askLang)}</span><small>{en("yesSwitch")}</small>
+              </button>
+              <button className="btn btn-big" onClick={() => setAskLang(null)} autoFocus>
+                <span>{t("noStay", lang)}</span><small>{en("noStay")}</small>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <footer className="footer no-print">
         <span>{t("privacy", lang)}</span>

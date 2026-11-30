@@ -11,8 +11,9 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
 
-from . import content, speech_to_text, storage, text_to_speech
+from . import content, form, speech_to_text, storage, text_to_speech
 from .conversation import Conversation, Reply
 from .settings import APP_VOICE, AUDIO_CACHE_DIR, DEMO_VOICE, LANGUAGES, MODEL_THREADS, STATIC_DIR
 
@@ -61,6 +62,45 @@ def conversations() -> list[dict]:
 @app.get("/api/conversations/{session_id}")
 def conversation_turns(session_id: str) -> list[dict]:
     return storage.get_turns(session_id)
+
+
+def _clip(line: dict, lang: str) -> dict:
+    return {**line, "audio": f"/audio/{text_to_speech.ensure_clip(line['text'], APP_VOICE[lang])}"}
+
+
+@app.get("/api/form/{lang}")
+def form_lines(lang: str) -> dict:
+    """Spoken questions for the letter details (name, village, Aadhaar last 4, phone)."""
+    if lang not in LANGUAGES:
+        raise HTTPException(404)
+    l = content.lines()
+    return {
+        "questions": {f: _clip(q, lang) for f, q in form.prompts(lang).items()},
+        **{k: _clip({"text": l[k][lang], "en": l[k]["en"]}, lang) for k in ("fill_intro", "fill_retry", "fill_done")},
+    }
+
+
+class FieldSpeech(BaseModel):
+    lang: str
+    field: str
+    pcm: str                      # base64 16 kHz PCM, like the voice WebSocket
+    confirm: bool = False         # True: this is her yes / no to "Is this right?"
+
+
+@app.post("/api/form/hear")
+async def form_hear(req: FieldSpeech) -> dict:
+    """One short answer for the letter. Nothing is stored or logged: the value only goes back to her screen."""
+    if req.lang not in LANGUAGES or req.field not in form.FIELDS:
+        raise HTTPException(400)
+    audio = speech_to_text.pcm16_to_float(base64.b64decode(req.pcm))
+    heard = await asyncio.to_thread(speech_to_text.transcribe, audio, req.lang)
+    if req.confirm:
+        return {"heard": heard, "answer": form.confirm_answer(heard, req.lang)}
+    out = form.read_field(req.field, heard, req.lang)
+    confirm = None
+    if out["value"]:
+        confirm = await asyncio.to_thread(_clip, form.confirm_line(req.field, out["value"], req.lang), req.lang)
+    return {"heard": heard, **out, "confirm": confirm}
 
 
 def with_audio(lines: list[dict], lang: str) -> list[dict]:

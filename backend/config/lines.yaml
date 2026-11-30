@@ -54,33 +54,104 @@ heard_as:
 yes_words:
   te: [అవును, ఔను, అవునండి, అవునమ్మా, ఉంది, ఉన్నాయి, ఉన్నారు, వస్తుంది, వస్తోంది, వచ్చేది, అయింది, పడుతుంది, హా, హాఁ, సరే, ఉంటారు, ఉంటుంది, ఎక్కువ, మారాను, మారాము, దాటింది]
   hi: [हाँ, हां, जी हाँ, जी, है, हैं, मिलती है, मिलती थी, लगता है, ठीक है, ज़्यादा, ज्यादा, बदला, आ गए]
+  en: ["yes", yeah, yep, haan, correct, right, it is, there is, i have, she does, he does, "true", okay, ok, sure, it works, i did, i moved, more]
 no_words:
   te: [లేదు, లేవు, లేదండి, లేరు, కాదు, కాలేదు, రాదు, రాలేదు, పడదు, పడటం లేదు, తక్కువ, మారలేదు, వేరే, లేదమ్మా]
   hi: [नहीं, नही, ना, नहीं है, कम, अलग]
+  en: ["no", not, "don't", "didn't", "doesn't", "haven't", "hasn't", never, nahi, wrong, nope, less, different, separately]
 unknown_words:
   te: [తెలియదు, తెలీదు, గుర్తు లేదు, ఏమో]
   hi: [पता नहीं, नहीं पता, मालूम नहीं, याद नहीं]
+  en: ["don't know", do not know, not sure, no idea, "don't remember", "can't remember"]
 
 # Humming and thinking sounds. If she says only these, the app ignores it and keeps listening silently.
 # (Not "హా" / "हाँ": those mean yes.)
 fillers:
   te: [హ్మ్, హ్మ్మ్, హ్మ్మ్మ్, హమ్, హం, హుం, హూ, హు, హ్, మ్, మ్మ్, మ్మ్మ్, ఉం, ఉమ్, ఉమ్మ్, ఊ, ఊం, ఆ, ఆఁ, ఆం, అం, అమ్, ఎ, ఏ, ఏం, ఓ, ఓహ్, అ, ఉ, ఇ, ఈ]
   hi: [हा, हम्म, हम्, हम, हूं, हूँ, हुं, उम्म, उम, उं, अं, आं, ऊं, ऊँ, म्म, म, ए, अ, आ, ओ, ओह, उ, ई, इ]
+  en: [hmm, hm, um, umm, uh, uhh, ah, aah, er, erm, mm, mmm, oh, eh, huh]
 
 # She is done: thanks, goodbye, "I'll handle it", "don't talk", "I'm going back". Recognised anywhere in a
 # sentence, at any moment. The app says one polite line and stops listening.
 end_phrases:
   te: [ధన్యవాదాలు, ధన్యవాదములు, ధన్యవాదమ్ములు, థాంక్యూ, థాంక్స్, థ్యాంక్యూ, థ్యాంక్స్, బై బై, ఇక చాలు, చాలు చాలు, నేను చూసుకుంటా, నేను చూసుకుంటాను, నేను చూసుకుంటాలే, ఇంకేం మాట్లాడకు, మాట్లాడకు, మాట్లాడొద్దు, వెనక్కి వెళ్తున్నా, వెనక్కి వెళ్తున్నాను, ఇక వెళ్తాను]
   hi: [धन्यवाद, शुक्रिया, थैंक यू, थैंक्यू, थैंक्स, बाय बाय, अलविदा, बस हो गया, बस करो, मत बोलो, चुप रहो, मैं देख लूँगी, मैं देख लूंगी, मैं देख लूँगा, मैं देख लूंगा, मैं जा रही हूँ, मैं जा रहा हूँ, मैं वापस जा रही, मैं वापस जा रहा, अब जाती हूँ, अब जाता हूँ]
+  en: [thank you, thanks, bye bye, goodbye, "that's all", that is all, "that's enough", "i'll handle it", i will handle it, stop talking, "i'm going back", i am going back]
 
 # Voice commands work at any moment.
 commands:
   repeat:
     te: [మళ్ళీ చెప్పండి, మళ్ళీ చెప్పు, ఇంకోసారి చెప్పండి, అర్థం కాలేదు]
     hi: [फिर से बोलिए, फिर से बोलो, दोबारा बोलिए, समझ नहीं आया]
+    en: [say again, say that again, repeat, repeat please, "didn't understand", did not understand, pardon]
   restart:
     te: [మొదటి నుంచి, మళ్ళీ మొదలు, కొత్తగా మొదలు]
     hi: [शुरू से, फिर से शुरू, नए सिरे से]
+    en: [start again, start over, from the beginning, begin again]
   stop:
     te: [ఆపు, ఆపండి, ఆగండి]
     hi: [रुको, रुकिए, बंद करो]
+    en: [stop, wait, hold on]
+
+# ---- Letter details by voice (letter page). Values are read back and confirmed; never stored on the server. ----
+field_questions:
+  name:
+    te: "మీ పేరు చెప్పండి."
+    hi: "अपना नाम बताइए।"
+    en: "Please say your name."
+  village:
+    te: "మీ గ్రామం లేదా వార్డు పేరు చెప్పండి."
+    hi: "अपने गांव या वार्ड का नाम बताइए।"
+    en: "Say the name of your village or ward."
+  aadhaar4:
+    te: "మీ ఆధార్ నంబర్‌లో చివరి నాలుగు అంకెలు మాత్రమే చెప్పండి."
+    hi: "अपने आधार नंबर के सिर्फ़ आखिरी चार अंक बताइए।"
+    en: "Say only the last four digits of your Aadhaar number."
+  phone:
+    te: "మీ ఫోన్ నంబర్ ఒక్కో అంకె విడిగా చెప్పండి."
+    hi: "अपना फ़ोन नंबर एक-एक अंक करके बताइए।"
+    en: "Say your phone number, one digit at a time."
+field_labels:
+  name: {te: "మీ పేరు", hi: "आपका नाम", en: "Your name"}
+  village: {te: "గ్రామం", hi: "गांव", en: "Village"}
+  aadhaar4: {te: "ఆధార్ చివరి నాలుగు అంకెలు", hi: "आधार के आखिरी चार अंक", en: "Aadhaar last four digits"}
+  phone: {te: "ఫోన్ నంబర్", hi: "फ़ोन नंबर", en: "Phone number"}
+field_confirm:   # {label} and {value} are filled in; this line is made live (about 0.2 s)
+  te: "{label}: {value}. ఇది సరైనదేనా? అవును లేదా లేదు అని చెప్పండి."
+  hi: "{label}: {value}। क्या यह सही है? हाँ या नहीं बोलिए।"
+  en: "{label}: {value}. Is this right? Say yes or no."
+fill_intro:
+  te: "మీ లేఖలో వివరాలు నింపుదాం. ఏదైనా చెప్పకూడదనుకుంటే, వద్దు అని చెప్పండి."
+  hi: "आपके पत्र में जानकारी भरते हैं। कुछ नहीं बताना हो, तो छोड़ो बोलिए।"
+  en: "Let's fill in your letter. To skip anything, say skip."
+fill_retry:
+  te: "సరే, ఇంకొక్కసారి చెప్పండి."
+  hi: "ठीक है, एक बार फिर बोलिए।"
+  en: "Okay, please say it once more."
+fill_done:
+  te: "సరే, మీ లేఖ సిద్ధంగా ఉంది. ప్రింట్ బటన్ నొక్కండి."
+  hi: "ठीक है, आपका पत्र तैयार है। प्रिंट बटन दबाइए।"
+  en: "Okay, your letter is ready. Press the Print button."
+skip_words:
+  te: [వద్దు, వద్దండి, వదిలేయండి, వదిలేయి, స్కిప్]
+  hi: [छोड़ो, छोड़िए, छोड़ दो, रहने दो, स्किप]
+  en: [skip, skip it, leave it, next one, not now]
+# Said around the value ("my name is ...", "... ji"): removed so only the value goes in the box.
+field_strip:
+  any:
+    te: [అండి, అమ్మా, గారు]
+    hi: [जी, है, हैं, हूँ, हूं]
+    en: [ji, please, sir, madam]
+  name:
+    te: [నా పేరు, నాపేరు, పేరు]
+    hi: [मेरा नाम, नाम]
+    en: [my name is, name is, i am, "i'm", this is, it is, "it's"]
+  village:
+    te: [మా ఊరు, మా గ్రామం, నా ఊరు, మా వార్డు, ఊరు, గ్రామం]
+    hi: [मेरा गांव, मेरा गाँव, हमारा गांव, हमारा गाँव, गांव, गाँव, वार्ड]
+    en: [my village is, village is, i live in, i am from, "i'm from", my ward is, ward, village, from]
+# "Is this right?" answers: one short word, often mis-written by speech recognition (found with our voice tests).
+confirm_heard_as:
+  te: {"ఏదు": "no", "లేదూ": "no", "అవునూ": "yes", "ఔనూ": "yes"}
+  hi: {"हर": "yes", "हैर": "yes", "हा": "yes", "हम": "yes", "नई": "no", "नही": "no"}
+  en: {"yeah": "yes", "yep": "yes", "yup": "yes", "yes": "yes", "correct": "yes", "right": "yes", "nope": "no", "wrong": "no", "no": "no"}

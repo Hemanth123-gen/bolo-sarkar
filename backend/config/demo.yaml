@@ -29,3 +29,17 @@ hi:
     moved: "नहीं।"
     sadarem_ok: "नहीं।"
     age_ok: "नहीं।"
+en:
+  opening: "My husband passed away two years ago. I am not getting my pension. At the secretariat they say our house already has a pension."
+  answers:
+    pension_type: "Widow pension."
+    office_said: "They said the house already has a pension. House mapping."
+    problem: "I never got it."
+    other_pensioner: "Yes, my mother in law gets a pension."
+    other_lives_with_you: "No, she lives with my brother in law."
+    death_certificate: "Yes, I have the certificate."
+    aadhaar_linked: "Yes, it is linked."
+    fingerprint_ok: "Yes, it works."
+    moved: "No, I did not move."
+    sadarem_ok: "No."
+    age_ok: "No."

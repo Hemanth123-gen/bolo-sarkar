@@ -40,12 +40,28 @@ def normalize(text: str) -> str:
     return text
 
 
+def _contains(text: str, phrase: str) -> bool:
+    """Telugu / Hindi phrases match inside longer words (they join onto words: "పెన్షన్‌కి"). English phrases must
+    match whole words, or "no" would be found inside "know" and "not"."""
+    if phrase.isascii():
+        return f" {phrase} " in f" {text} "
+    return phrase in text
+
+
+def _find(text: str, word: str, start: int = 0) -> int:
+    if not word.isascii():
+        return text.find(word, start)
+    padded = f" {text} "
+    pos = padded.find(f" {word} ", start)
+    return pos  # index in padded text = index of the word in text, since the leading space shifts by one
+
+
 def _in_order(text: str, words: list[str]) -> bool:
-    pos = start = text.find(words[0])
+    pos = start = _find(text, words[0])
     if pos < 0:
         return False
     for w in words[1:]:
-        pos = text.find(w, pos + 1)
+        pos = _find(text, w, pos + 1)
         if pos < 0:
             return False
     return pos - start <= ORDERED_SPAN + sum(map(len, words))
@@ -56,7 +72,7 @@ def phrase_score(text: str, phrase: str, fuzzy: bool = True, ordered: bool = Tru
     p = normalize(phrase)
     if not p:
         return 0.0
-    if p in text:
+    if _contains(text, p):
         return EXACT_BONUS + len(p)
     words = p.split()
     if fuzzy and ordered and len(words) >= 2 and _in_order(text, words):

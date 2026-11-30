@@ -9,11 +9,11 @@ AUDIO_CACHE_DIR = Path(os.getenv("AUDIO_CACHE_DIR", "/app/audio_cache"))
 DATA_DIR = Path(os.getenv("DATA_DIR", "/data"))
 STATIC_DIR = Path(os.getenv("STATIC_DIR", "/app/static"))
 
-LANGUAGES = ("te", "hi")
+LANGUAGES = ("te", "hi", "en")
 
 # App voice (assistant) and demo voice (the person asking for help), per language.
-APP_VOICE = {"te": "te_IN-padmavathi-medium", "hi": "hi_IN-pratham-medium"}
-DEMO_VOICE = {"te": "te_IN-maya-medium", "hi": "hi_IN-priyamvada-medium"}
+APP_VOICE = {"te": "te_IN-padmavathi-medium", "hi": "hi_IN-pratham-medium", "en": "en_GB-alba-medium"}
+DEMO_VOICE = {"te": "te_IN-maya-medium", "hi": "hi_IN-priyamvada-medium", "en": "en_US-hfc_female-medium"}
 
 # 15% slower than default: easier to follow for elderly listeners.
 SPEECH_LENGTH_SCALE = float(os.getenv("SPEECH_LENGTH_SCALE", "1.15"))

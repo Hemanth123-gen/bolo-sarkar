@@ -1,4 +1,7 @@
-export type Lang = "te" | "hi";
+export type Lang = "te" | "hi" | "en";
+
+export const LANG_NAME: Record<Lang, string> = { te: "తెలుగు", hi: "हिन्दी", en: "English" };
+export const locale = (lang: Lang) => ({ te: "te-IN", hi: "hi-IN", en: "en-IN" })[lang];
 
 // Every on-screen word in Telugu and Hindi, with an English line underneath for judges and helpers.
 const ui = {
@@ -58,6 +61,26 @@ const ui = {
   englishToggle: { te: "ఇంగ్లీష్ ఉపశీర్షికలు", hi: "अंग्रेज़ी उपशीर्षक", en: "English captions" },
   ms: { te: "మి.సె.", hi: "मि.से.", en: "ms" },
   seconds: { te: "సె.", hi: "से.", en: "s" },
+  typing: { te: "జవాబు టైప్ చేసి పంపండి", hi: "जवाब लिखकर भेजिए", en: "Type your answer and send" },
+  question: { te: "ప్రశ్న", hi: "सवाल", en: "Question" },
+  showConversation: { te: "పూర్తి సంభాషణ చూపించు", hi: "पूरी बातचीत दिखाएँ", en: "Show the full conversation" },
+  whyLong: { te: "ఎందుకు? పూర్తి వివరణ", hi: "क्यों? पूरी जानकारी", en: "Why? Full explanation" },
+  whatToDo: { te: "మీరు చేయాల్సింది", hi: "आपको क्या करना है", en: "What to do" },
+  switchTitle: { te: "భాష మార్చాలా?", hi: "भाषा बदलें?", en: "Change language?" },
+  switchBody: { te: "భాష మారిస్తే కొత్త సంభాషణ మొదలవుతుంది. ఇప్పటి జవాబు, లేఖ తెర మీద నుంచి పోతాయి.", hi: "भाषा बदलने पर नई बातचीत शुरू होगी। अभी का जवाब और पत्र स्क्रीन से हट जाएँगे।", en: "Changing the language starts a new conversation. The current answer and letter will be cleared from the screen." },
+  yesSwitch: { te: "అవును, మార్చండి", hi: "हाँ, बदलें", en: "Yes, change" },
+  noStay: { te: "వద్దు", hi: "नहीं", en: "No, keep this" },
+  fillByVoice: { te: "మాట్లాడి వివరాలు నింపండి", hi: "बोलकर जानकारी भरें", en: "Fill details by voice" },
+  fillHint: { te: "పేరు, ఊరు, ఆధార్ చివరి 4 అంకెలు, ఫోన్: మాట్లాడి లేదా టైప్ చేసి నింపండి. ఖాళీగా వదిలితే, ప్రింట్ తర్వాత చేతితో రాయవచ్చు.", hi: "नाम, गांव, आधार के आखिरी 4 अंक, फ़ोन: बोलकर या टाइप करके भरें। खाली छोड़ें तो प्रिंट के बाद हाथ से लिख सकते हैं।", en: "Name, village, Aadhaar last 4 digits, phone: fill them by speaking or typing. Leave a box empty to write it by hand after printing." },
+  isRight: { te: "ఇది సరైనదేనా?", hi: "क्या यह सही है?", en: "Is this right?" },
+  correct: { te: "సరైనదే", hi: "सही है", en: "Correct" },
+  sayAgain: { te: "మళ్ళీ చెప్తాను", hi: "फिर से बोलूँ", en: "Say again" },
+  speakField: { te: "మాట్లాడండి", hi: "बोलिए", en: "Speak" },
+  notHeardField: { te: "వినిపించలేదు. మళ్ళీ ప్రయత్నించండి, లేదా టైప్ చేయండి.", hi: "सुनाई नहीं दिया। फिर कोशिश करें, या टाइप करें।", en: "Didn't catch that. Try again, or type it." },
+  checkDigits: { te: "అంకెలు పూర్తిగా లేవు, ఒకసారి సరిచూడండి", hi: "अंक पूरे नहीं हैं, एक बार जाँच लें", en: "The digits look incomplete, please check" },
+  detailsPrivate: { te: "ఈ వివరాలు ఈ బ్రౌజర్‌లోనే ఉంటాయి. ఎక్కడా సేవ్ కావు.", hi: "ये जानकारी इसी ब्राउज़र में रहती है। कहीं सेव नहीं होती।", en: "These details stay in this browser. They are not saved anywhere." },
+  englishShort: { te: "English", hi: "English", en: "English" },
+  backHome: { te: "హోమ్ పేజీకి వెనక్కి", hi: "होम पेज पर वापस", en: "Back to home" },
 } as const;
 
 export type Key = keyof typeof ui;
@@ -84,13 +107,39 @@ export const factLabels: Record<string, Record<string, { te: string; hi: string;
   },
 };
 
-export const yesNoLabels: Record<string, { te: string; hi: string; en: string }> = {
-  other_pensioner: { te: "ఇంట్లో ఇంకొకరికి పెన్షన్", hi: "घर में और पेंशन", en: "Another pension in household" },
-  other_lives_with_you: { te: "వాళ్ళు మీతోనే ఉంటారు", hi: "वह साथ रहते हैं", en: "They live with you" },
-  death_certificate: { te: "మరణ ధృవీకరణ పత్రం", hi: "मृत्यु प्रमाण पत्र", en: "Death certificate" },
-  aadhaar_linked: { te: "ఆధార్ లింక్", hi: "आधार लिंक", en: "Aadhaar linked to bank" },
-  fingerprint_ok: { te: "వేలిముద్ర పడుతుంది", hi: "अंगूठा लगता है", en: "Fingerprint works" },
-  moved: { te: "ఊరు మారారు", hi: "जगह बदली", en: "Moved recently" },
-  sadarem_ok: { te: "సదరం సర్టిఫికేట్", hi: "सदरम प्रमाण पत्र", en: "SADAREM certificate" },
-  age_ok: { te: "60 ఏళ్ళు దాటారు", hi: "60 साल से ऊपर", en: "Aged 60+" },
+type L3 = { te: string; hi: string; en: string };
+// Each yes/no fact has its own wording for both answers, so a chip never reads as a double negative.
+export const yesNoLabels: Record<string, { yes: L3; no: L3 }> = {
+  other_pensioner: {
+    yes: { te: "ఇంట్లో ఇంకొకరికి పెన్షన్ ఉంది", hi: "घर में किसी और को पेंशन है", en: "Someone else in the household gets a pension" },
+    no: { te: "ఇంట్లో ఇంకెవరికీ పెన్షన్ లేదు", hi: "घर में किसी और को पेंशन नहीं", en: "No one else in the household gets a pension" },
+  },
+  other_lives_with_you: {
+    yes: { te: "వాళ్ళు మీతోనే ఉంటారు", hi: "वह आपके साथ रहते हैं", en: "They live with you" },
+    no: { te: "వాళ్ళు వేరే ఇంట్లో ఉంటారు", hi: "वह अलग घर में रहते हैं", en: "They live in a different house" },
+  },
+  death_certificate: {
+    yes: { te: "మరణ ధృవీకరణ పత్రం ఉంది", hi: "मृत्यु प्रमाण पत्र है", en: "Death certificate: yes" },
+    no: { te: "మరణ ధృవీకరణ పత్రం లేదు", hi: "मृत्यु प्रमाण पत्र नहीं है", en: "Death certificate: no" },
+  },
+  aadhaar_linked: {
+    yes: { te: "ఆధార్ బ్యాంకుకి లింక్ అయింది", hi: "आधार बैंक से लिंक है", en: "Aadhaar linked to bank" },
+    no: { te: "ఆధార్ బ్యాంకుకి లింక్ కాలేదు", hi: "आधार बैंक से लिंक नहीं", en: "Aadhaar not linked to bank" },
+  },
+  fingerprint_ok: {
+    yes: { te: "వేలిముద్ర పడుతుంది", hi: "अंगूठा लगता है", en: "Fingerprint works" },
+    no: { te: "వేలిముద్ర పడటం లేదు", hi: "अंगूठा नहीं लगता", en: "Fingerprint fails" },
+  },
+  moved: {
+    yes: { te: "వేరే ఊరికి మారారు", hi: "दूसरी जगह गए", en: "Moved to another place" },
+    no: { te: "ఊరు మారలేదు", hi: "जगह नहीं बदली", en: "Did not move" },
+  },
+  sadarem_ok: {
+    yes: { te: "సదరం సర్టిఫికేట్ ఉంది", hi: "सदरम प्रमाण पत्र है", en: "SADAREM certificate: yes" },
+    no: { te: "సదరం సర్టిఫికేట్ లేదు", hi: "सदरम प्रमाण पत्र नहीं", en: "SADAREM certificate: no" },
+  },
+  age_ok: {
+    yes: { te: "60 ఏళ్ళు దాటారు", hi: "60 साल से ऊपर", en: "Aged 60 or more" },
+    no: { te: "60 ఏళ్ళు ఇంకా కాలేదు", hi: "अभी 60 साल नहीं", en: "Not yet 60" },
+  },
 };

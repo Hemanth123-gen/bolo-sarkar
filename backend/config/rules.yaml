@@ -284,3 +284,14 @@ letter_to:
   te: "గ్రామ / వార్డు సచివాలయం, సంక్షేమ సహాయకులు గారికి"
   hi: "ग्राम / वार्ड सचिवालय, कल्याण सहायक को"
   en: "To the Welfare Assistant, Village / Ward Secretariat"
+
+# One extra sentence in the request letter, built from what she already said. Unknown facts are left out.
+letter_details:
+  pension_type:
+    widow: {te: "ఈ విన్నపం నా వితంతు పెన్షన్ గురించి.", hi: "मेरा यह निवेदन विधवा पेंशन के बारे में है।", en: "This request is about my widow pension."}
+    old_age: {te: "ఈ విన్నపం నా వృద్ధాప్య పెన్షన్ గురించి.", hi: "मेरा यह निवेदन वृद्धावस्था पेंशन के बारे में है।", en: "This request is about my old-age pension."}
+    disability: {te: "ఈ విన్నపం నా వికలాంగుల పెన్షన్ గురించి.", hi: "मेरा यह निवेदन विकलांग पेंशन के बारे में है।", en: "This request is about my disability pension."}
+  problem:
+    never_started: {te: "నాకు ఇప్పటివరకు ఒక్కసారి కూడా పెన్షన్ అందలేదు.", hi: "मुझे अब तक एक बार भी पेंशन नहीं मिली है।", en: "I have not received the pension even once so far."}
+    stopped: {te: "ముందు నాకు పెన్షన్ వచ్చేది, ఇప్పుడు ఆగిపోయింది.", hi: "पहले मुझे पेंशन मिलती थी, अब रुक गई है।", en: "I used to receive the pension, but it has now stopped."}
+    not_credited: {te: "పెన్షన్ మంజూరైనా, డబ్బులు నా ఖాతాలో పడటం లేదు.", hi: "पेंशन मंज़ूर होने पर भी पैसे मेरे खाते में नहीं आ रहे हैं।", en: "Although the pension is sanctioned, the money is not reaching my account."}

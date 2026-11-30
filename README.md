@@ -1,6 +1,6 @@
 # Bolo-Sarkar · బోలో సర్కార్ · बोलो सरकार
 
-**Find out why your pension is stuck, and exactly what to do, just by speaking Telugu or Hindi.**
+**Find out why your pension is stuck, and exactly what to do, just by speaking Telugu, Hindi or English.**
 
 A voice-first assistant for Andhra Pradesh's **NTR Bharosa pensions** (widow, old-age, disability). She explains her
 problem in her own words; it asks only what is missing, tells her in plain speech **why** the pension is stuck,
@@ -16,9 +16,10 @@ docker compose up
 Then open **http://localhost:8000** in Chrome or Edge and allow the microphone.
 
 - No API keys, no `.env` file, no login, no GPU. Everything is open-source and runs on your machine.
-- The first run downloads about 400 MB of models at fixed versions (checksums verified) and takes 5-15 minutes.
+- The first run downloads about 630 MB of models at fixed versions (checksums verified) and takes 5-15 minutes.
   After that it starts in seconds. If a download fails because of the network, run the same command again.
-- **No microphone, or don't speak Telugu/Hindi?** Press **Play demo case**. A second voice speaks our real case
+- **No microphone?** Press **Play demo case**, or *Type instead*. **Don't speak Telugu or Hindi?** Choose **English** at the top.
+  The demo: a second voice speaks our real case
   aloud, and it goes through the real pipeline (speech → text → understanding → rules). The demo answers whatever
   the app actually asks, so it is not a recording.
 - Works offline once built: nothing you say leaves the computer.
@@ -55,7 +56,7 @@ editing a file, not code.**
 
 ```
 Browser (React)                              One Docker container (Python, FastAPI, port 8000)
-  mic → Silero VAD (0.6 s silence = done)  →  1. Speech to text   IndicConformer te/hi, ONNX int8
+  mic → Silero VAD (0.6 s silence = done)  →  1. Speech to text   IndicConformer te/hi, Whisper base en (ONNX int8)
                                               2. Understand       keyword lists + fuzzy match → facts
                                               3. Conversation     which facts are still missing?
                                               4. Diagnose         fixed rules in rules.yaml
@@ -65,6 +66,11 @@ Browser (React)                              One Docker container (Python, FastA
 
 - **Asks only what is missing.** If she says everything in her first sentence, she gets the answer straight away.
 - **Asks again once, in simpler words**, if an answer is unclear; then moves on instead of repeating.
+- **Fills the letter by voice:** on the letter page, *Fill details by voice* asks for her name, village, the last 4
+  digits of her Aadhaar and her phone number, one at a time. Each value is shown, read back and confirmed by
+  "yes / no" (or a tap), and can always be typed or corrected. Numbers spoken as words (తొమ్మిది ఎనిమిది / नौ आठ)
+  become digits; only the last 4 Aadhaar digits are ever kept. The values stay in the browser and are never stored
+  on the server. Empty boxes print as blank lines to fill by hand.
 - **Interruptions:** speak while it is talking and it stops at once. Voice commands: *మళ్ళీ చెప్పండి / फिर से बोलिए*
   (repeat), *ఆపండి / रुकिए* (stop), *మొదటి నుంచి / शुरू से* (start over).
 - **Never searches the web during a conversation:** it would add 0.5-3 s per turn, need API keys, risk unofficial
@@ -88,10 +94,11 @@ Every fixed reply is turned into audio at build time, so it plays instantly. Eac
 ## Tests
 
 ```bash
-docker compose run --rm bolo-sarkar sh -c "pip install -q pytest && python -m pytest -q tests"
+docker compose run --rm bolo-sarkar sh -c "pip install -q pytest httpx && python -m pytest -q tests"
 ```
 
-Covers all 8 reasons in Telugu and Hindi, the real case said in one breath, unclear answers, and voice commands.
+Covers all 8 reasons in Telugu and Hindi, the real case said in one breath, unclear answers, voice commands, and the
+letter helper (spoken numbers, names, yes / no confirmation, the letter details sentence).
 
 ## Project layout
 
@@ -112,9 +119,12 @@ frontend/src/    App · useVoice (mic, turns, interruptions) · screens (Talk, R
 | [Piper](https://github.com/rhasspy/piper) voice `te_IN-padmavathi-medium` | Telugu replies | CC-BY-4.0 (IndicVoices-R) |
 | Piper `hi_IN-pratham-medium` (replies), `hi_IN-priyamvada-medium` (Hindi demo voice) | Hindi | CC-BY-NC-SA 4.0: **non-commercial** |
 | Piper `te_IN-maya-medium` | Telugu demo voice | IIT Madras IndicTTS licence |
+| [Whisper base (ONNX int8 export)](https://huggingface.co/istupakov/whisper-base-onnx) | English speech to text | Apache-2.0 |
+| Piper `en_GB-alba-medium` | English replies | CC-BY-4.0 |
+| Piper `en_US-hfc_female-medium` | English demo voice | CC-BY-NC-SA 4.0: **non-commercial** |
 | [Silero VAD](https://github.com/snakers4/silero-vad) via `@ricky0123/vad-web` | End of speech, in the browser | MIT |
 
-The Hindi voices are non-commercial; before any launch they will be replaced with recorded or commercially licensed voices.
+The Hindi voices and the English demo voice are non-commercial; before any launch they will be replaced with recorded or commercially licensed voices.
 
 ## Limits (honest)
 
