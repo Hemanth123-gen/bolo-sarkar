@@ -6,26 +6,77 @@ import ResultCard from "./ResultCard";
 type Voice = ReturnType<typeof useVoice>;
 
 const statusKey = {
-  idle: "start", connecting: "connecting", listening: "listening", hearing: "hearing", thinking: "thinking", speaking: "speaking",
+  idle: "start", connecting: "connecting", listening: "listening", hearing: "hearing", thinking: "thinking",
+  speaking: "speaking", typing: "typing",
 } as const;
 
+const StatusIcon = ({ status }: { status: Voice["status"] }) => {
+  const path = {
+    idle: "M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3ZM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21",
+    connecting: "M12 4a8 8 0 1 0 8 8",
+    listening: "M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3ZM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21",
+    hearing: "M4 12h2M8 8v8M12 5v14M16 8v8M20 12h-2",
+    thinking: "M6 12h.01M12 12h.01M18 12h.01",
+    speaking: "M4 10v4h4l5 4V6L8 10H4Zm12-1a4 4 0 0 1 0 6",
+    typing: "M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M7 14h10",
+  }[status];
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path d={path} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+};
+
 export default function Talk({ lang, voice }: { lang: Lang; voice: Voice }) {
-  const { status, bubbles, current, facts, result, replySeconds, error, demoRunning } = voice;
+  const { status, bubbles, current, facts, result, replySeconds, error, demoRunning, questionNo } = voice;
   const [typing, setTyping] = useState(false);
   const [text, setText] = useState("");
   const transcriptEnd = useRef<HTMLDivElement>(null);
   const active = status !== "idle";
+  const asking = active && !result && questionNo > 0 && status !== "connecting";
 
-  useEffect(() => { transcriptEnd.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, [bubbles.length]);
+  useEffect(() => { if (!result) transcriptEnd.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, [bubbles.length, result]);
   useEffect(() => { if (result) document.getElementById("result")?.scrollIntoView({ behavior: "smooth", block: "start" }); }, [result]);
+  useEffect(() => { if (status === "typing") setTyping(true); }, [status]);
 
   const chips = Object.entries(facts).flatMap(([name, value]) => {
-    if (factLabels[name]?.[value]) return [{ name, label: factLabels[name][value], ok: true }];
-    if (yesNoLabels[name] && (value === "yes" || value === "no")) return [{ name, label: yesNoLabels[name], ok: value === "yes" }];
+    if (factLabels[name]?.[value]) return [{ name, label: factLabels[name][value] }];
+    if (yesNoLabels[name] && (value === "yes" || value === "no")) return [{ name, label: yesNoLabels[name][value] }];
     return [];
   });
 
-  const onMic = () => (active && !demoRunning ? voice.stop() : voice.start());
+  const onMic = () => {
+    if (status === "typing") return voice.enableMic();
+    return active && !demoRunning ? voice.stop() : voice.start();
+  };
+  const submit = (e: React.FormEvent) => { e.preventDefault(); voice.sendText(text); setText(""); };
+
+  const factsSection = chips.length > 0 && (
+    <section className="facts" aria-label={en("understood")}>
+      <h2>{t("understood", lang)}<span className="en">{en("understood")}</span></h2>
+      <ul>
+        {chips.map((c) => (
+          <li key={c.name} className="chip">
+            <span aria-hidden="true">✓</span> {c.label[lang]} <small>{c.label.en}</small>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+
+  const transcript = bubbles.length > 0 && (
+    <section className="transcript" aria-label="Conversation">
+      {bubbles.map((b, i) => (
+        <div key={i} className={`bubble from-${b.who}`}>
+          {b.who === "user" && <span className="who">{t("heard", lang)}{b.demo ? ` · ${t("demoTag", lang)}` : ""}</span>}
+          <p>{b.text}</p>
+          {b.en && <p className="en">{b.en}</p>}
+          {b.heard && <p className="heard"><span className="who">{t("heardBy", lang)}</span>{b.heard}</p>}
+        </div>
+      ))}
+      <div ref={transcriptEnd} />
+    </section>
+  );
 
   return (
     <div className="talk">
@@ -36,17 +87,24 @@ export default function Talk({ lang, voice }: { lang: Lang; voice: Voice }) {
         </section>
       )}
 
-      <section className={`stage stage-${status}`} aria-live="polite">
+      <section className={`stage stage-${status} ${result && !active ? "stage-compact" : ""}`} aria-live="polite">
+        {asking && (
+          <div className="progress">
+            {t("question", lang)} {questionNo}
+            <span className="en">{en("question")} {questionNo}</span>
+          </div>
+        )}
+
         <button
           className={`mic mic-${status} ${demoRunning ? "mic-demo" : ""}`}
           onClick={onMic}
           disabled={demoRunning || status === "connecting"}
-          aria-label={active ? en("stop") : en("start")}
+          aria-label={status === "typing" ? en("speakField") : active ? en("stop") : en("start")}
         >
           <span className="mic-ring" aria-hidden="true" />
           <span className="mic-ring two" aria-hidden="true" />
           <svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true">
-            {active && !demoRunning ? (
+            {active && !demoRunning && status !== "typing" ? (
               <rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" />
             ) : (
               <>
@@ -58,13 +116,16 @@ export default function Talk({ lang, voice }: { lang: Lang; voice: Voice }) {
         </button>
 
         <div className="status">
-          <div className="status-native">{demoRunning && status === "hearing" ? t("demoRunning", lang) : t(statusKey[status], lang)}</div>
+          <div className={`status-pill pill-${status}`}>
+            <StatusIcon status={status} />
+            <span>{demoRunning && status === "hearing" ? t("demoRunning", lang) : t(statusKey[status], lang)}</span>
+          </div>
           <div className="en">{demoRunning && status === "hearing" ? en("demoRunning") : en(statusKey[status])}</div>
-          {!active && <p className="hint">{t("startHint", lang)} <span className="en">{en("startHint")}</span></p>}
+          {!active && !result && <p className="hint">{t("startHint", lang)} <span className="en">{en("startHint")}</span></p>}
         </div>
 
         {current && active && (
-          <div className="now-saying">
+          <div className={`now-saying ${asking ? "now-question" : ""}`}>
             <p className="now-native">{current.text}</p>
             <p className="en">{current.en}</p>
           </div>
@@ -93,56 +154,45 @@ export default function Talk({ lang, voice }: { lang: Lang; voice: Voice }) {
           {demoRunning && (
             <button className="btn" onClick={voice.stop}><span>{t("stop", lang)}</span><small>{en("stop")}</small></button>
           )}
-          {active && !demoRunning && (
+          {!demoRunning && (
             <button className="btn btn-quiet" onClick={() => setTyping((v) => !v)} aria-expanded={typing}>
-              <span>{t("typeInstead", lang)}</span><small>{en("typeInstead")}</small>
+              <span>⌨ {t("typeInstead", lang)}</span><small>{en("typeInstead")}</small>
             </button>
           )}
         </div>
 
-        {typing && active && (
-          <form className="typebox" onSubmit={(e) => { e.preventDefault(); voice.sendText(text); setText(""); }}>
-            <input value={text} onChange={(e) => setText(e.target.value)} placeholder={t("typeInstead", lang)} aria-label={en("typeInstead")} />
+        {typing && !demoRunning && (
+          <form className="typebox" onSubmit={submit}>
+            <input value={text} onChange={(e) => setText(e.target.value)} placeholder={t("typeInstead", lang)} aria-label={en("typeInstead")} autoFocus />
             <button className="btn btn-primary" type="submit">{t("send", lang)}</button>
           </form>
         )}
 
         {replySeconds !== null && (
           <div className="latency" title="Time from the end of your speech to the start of the reply">
-            {t("replyTime", lang)}: <b>{replySeconds.toFixed(1)} {t("seconds", lang)}</b>
+            {t("replyTime", lang)}: {replySeconds.toFixed(1)} {t("seconds", lang)}
             <span className="en">{en("replyTime")}: {replySeconds.toFixed(1)} s</span>
           </div>
         )}
       </section>
 
-      {chips.length > 0 && (
-        <section className="facts" aria-label={en("understood")}>
-          <h2>{t("understood", lang)}<span className="en">{en("understood")}</span></h2>
-          <ul>
-            {chips.map((c) => (
-              <li key={c.name} className={c.ok ? "chip" : "chip chip-no"}>
-                <span aria-hidden="true">{c.ok ? "✓" : "✗"}</span> {c.label[lang]} <small>{c.label.en}</small>
-              </li>
-            ))}
-          </ul>
-        </section>
+      {result ? (
+        <>
+          <ResultCard lang={lang} result={result} onNew={voice.start} />
+          {(chips.length > 0 || bubbles.length > 0) && (
+            <details className="more">
+              <summary>{t("showConversation", lang)}<span className="en">{en("showConversation")}</span></summary>
+              {factsSection}
+              {transcript}
+            </details>
+          )}
+        </>
+      ) : (
+        <>
+          {factsSection}
+          {transcript}
+        </>
       )}
-
-      {bubbles.length > 0 && (
-        <section className="transcript" aria-label="Conversation">
-          {bubbles.map((b, i) => (
-            <div key={i} className={`bubble from-${b.who}`}>
-              {b.who === "user" && <span className="who">{t("heard", lang)}{b.demo ? ` · ${t("demoTag", lang)}` : ""}</span>}
-              <p>{b.text}</p>
-              {b.en && <p className="en">{b.en}</p>}
-              {b.heard && <p className="heard"><span className="who">{t("heardBy", lang)}</span>{b.heard}</p>}
-            </div>
-          ))}
-          <div ref={transcriptEnd} />
-        </section>
-      )}
-
-      {result && <ResultCard lang={lang} result={result} onNew={voice.start} />}
     </div>
   );
 }

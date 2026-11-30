@@ -17,12 +17,15 @@ pension_type:
     widow:
       te: [వితంతు, వితంతువు, విడో, భర్త చనిపోయారు, భర్త చనిపోయాడు, భర్త పోయారు, భర్త లేరు, ఆయన చనిపోయారు, ఆయన పోయారు, భర్త మరణించారు, భర్త చనిపోయి]
       hi: [विधवा, पति की मृत्यु, पति नहीं रहे, पति गुजर, पति गुज़र, पति का देहांत, पति मर गए, पति का निधन, पति चल बसे, पति गए]
+      en: [widow, widow pension, husband died, husband passed away, husband is dead, husband expired, husband is no more, lost my husband, husband passed, husband death, my husband died]
     old_age:
       te: [వృద్ధాప్య, వృద్ధుల, ముసలి, ఓల్డ్ ఏజ్, అరవై ఏళ్ళు, డెబ్బై ఏళ్ళు, వయసు అయిపోయింది, వయసు పైబడింది]
       hi: [वृद्धावस्था, बुढ़ापा, बुजुर्ग, ओल्ड एज, साठ साल, सत्तर साल, बूढ़ा, बूढ़ी]
+      en: [old age, old age pension, senior citizen, elderly, sixty years, seventy years, above sixty, over sixty, too old, aged]
     disability:
       te: [వికలాంగ, వికలాంగుల, దివ్యాంగ, వైకల్యం, సదరం, కాలు లేదు, చేయి లేదు, కళ్ళు కనిపించవు, చూపు లేదు, చెవులు వినిపించవు, హ్యాండీక్యాప్]
       hi: [विकलांग, दिव्यांग, विकलांगता, सदरम, अंधा, अंधी, बहरा, बहरी, पैर नहीं, हाथ नहीं]
+      en: [disability, disabled, handicapped, differently abled, divyang, blind, cannot see, deaf, cannot hear, lost my leg, lost my hand, sadarem]
 
 office_said:
   kind: choice
@@ -38,18 +41,23 @@ office_said:
     mapping:
       te: [మ్యాపింగ్, హౌస్ మ్యాపింగ్, ఇంట్లో ఇప్పటికే పెన్షన్, ఇప్పటికే ఒక పెన్షన్, ఇంట్లో ఒక పెన్షన్ ఉంది, ఇంటికి ఒక పెన్షన్, ఒకే ఇంట్లో, హౌస్ హోల్డ్, కుటుంబంలో పెన్షన్ ఉంది]
       hi: [मैपिंग, हाउस मैपिंग, घर में पहले से पेंशन, एक घर में एक पेंशन, परिवार में पहले से पेंशन, हाउसहोल्ड]
+      en: [mapping, house mapping, household mapping, already a pension in the house, already one pension, one pension per house, household already, family already gets]
     ekyc:
       te: [వేలిముద్ర, వేలి ముద్ర, బయోమెట్రిక్, ఈకేవైసీ, ఈ కేవైసీ, కేవైసీ, ఫింగర్ ప్రింట్, ఫింగర్]
       hi: [अंगूठा, अंगूठे, फिंगरप्रिंट, फिंगर प्रिंट, बायोमेट्रिक, केवाईसी, ई केवाईसी]
+      en: [fingerprint, finger print, thumb, biometric, ekyc, e kyc, kyc]
     reverification:
       te: [రీ వెరిఫికేషన్, వెరిఫికేషన్, సర్వే, తనిఖీ, పరిశీలన, రీ సర్వే]
       hi: [री वेरिफिकेशन, वेरिफिकेशन, सर्वे, जांच, जाँच, सत्यापन]
+      en: [re verification, reverification, verification, survey, inspection, checking]
     ineligible:
       te: [అర్హత లేదు, అనర్హులు, అర్హులు కాదు, ఎలిజిబుల్ కాదు, రిజెక్ట్, తిరస్కరించారు]
       hi: [पात्र नहीं, अपात्र, योग्य नहीं, रिजेक्ट, एलिजिबल नहीं, खारिज]
+      en: [not eligible, ineligible, rejected, not qualified, not entitled]
     none:
       te: [ఏమీ చెప్పలేదు, ఏం చెప్పలేదు, తెలియదు, తెలీదు, వెళ్ళలేదు, ఏమీ తెలియదు]
       hi: [कुछ नहीं बताया, पता नहीं, नहीं पता, नहीं गई, नहीं गया, मालूम नहीं]
+      en: [they said nothing, did not say, "didn't say", no reason, "don't know", do not know, did not go, "didn't go", not told]
 
 problem:
   kind: choice
@@ -67,12 +75,15 @@ problem:
     stopped:
       te: [ఆగిపోయింది, ఆపేశారు, నిలిపివేశారు, ఆగింది, ముందు వచ్చేది, ఇప్పుడు రావడం లేదు, తీసేశారు]
       hi: [रुक गई, बंद हो गई, बंद कर दी, पहले मिलती थी, अब नहीं मिलती, काट दी]
+      en: [stopped, it stopped, used to get, used to come, came before, not anymore, cut off, was cancelled, was canceled]
     never_started:
       te: [ఎప్పుడూ రాలేదు, ఇంకా రాలేదు, మంజూరు కాలేదు, ఒక్కసారి కూడా రాలేదు, అసలు రాలేదు]
       hi: [कभी नहीं मिली, अभी तक नहीं मिली, मंज़ूर नहीं, मंजूर नहीं, एक बार भी नहीं]
+      en: [never got, never received, never came, not even once, never started, not sanctioned, never]
     not_credited:
       te: [డబ్బులు పడటం లేదు, అకౌంట్లో పడలేదు, ఖాతాలో జమ కాలేదు, బ్యాంకులో రాలేదు, డబ్బులు రావడం లేదు]
       hi: [पैसे नहीं आ रहे, खाते में नहीं आए, बैंक में नहीं आए, पैसा नहीं आया]
+      en: [money not credited, not credited, not in my account, not coming to the bank, money is not coming, no money in the bank]
 
 other_pensioner:
   kind: yesno
@@ -88,9 +99,11 @@ other_pensioner:
     "yes":
       te: [అత్తగారికి పెన్షన్, అత్తకి పెన్షన్, మామగారికి పెన్షన్, అమ్మకి పెన్షన్, నాన్నకి పెన్షన్, ఇంకొకరికి పెన్షన్, ఇప్పటికే పెన్షన్, అత్తగారికి వస్తుంది, ఆవిడకి వస్తుంది]
       hi: [सास को पेंशन, ससुर को पेंशन, मां को पेंशन, माँ को पेंशन, पिता को पेंशन, पहले से पेंशन, सास को मिलती]
+      en: [mother in law gets, mother-in-law gets, father in law gets, my mother gets, my father gets, already gets a pension, gets a pension]
     "no":
       te: [ఎవరికీ రాదు, ఎవరికీ లేదు, ఇంకెవరికీ లేదు, ఎవరికీ రావడం లేదు]
       hi: [किसी को नहीं, किसी और को नहीं]
+      en: [nobody else, no one else, no other pension]
 
 other_lives_with_you:
   kind: yesno
@@ -106,9 +119,11 @@ other_lives_with_you:
     "yes":
       te: [మాతోనే ఉంటారు, మాతోనే ఉంటుంది, మా దగ్గరే, మా దగ్గర ఉంటుంది, మా దగ్గర ఉంటారు, మా ఇంట్లోనే, నాతోనే ఉంటుంది, మాతో ఉంటుంది]
       hi: [हमारे साथ रहती, हमारे साथ रहते, हमारे साथ ही, मेरे साथ रहती, घर में ही रहती, साथ में रहती]
+      en: [lives with me, lives with us, stays with me, stays with us, same house, in our house]
     "no":
       te: [వేరే ఇంట్లో, వేరుగా, విడిగా, బావగారి దగ్గర, మరిది దగ్గర, కొడుకు దగ్గర, వేరే ఊరిలో, వేరే చోట, వాళ్ళ అబ్బాయి దగ్గర, ఇంకో కొడుకు దగ్గర, దగ్గర ఉంటుంది, దగ్గర ఉంటారు]
       hi: [अलग रहती, अलग रहते, देवर के साथ, जेठ के साथ, दूसरे घर, दूसरे गांव, दूसरे बेटे के साथ, बेटे के साथ, कहीं और]
+      en: [lives separately, lives elsewhere, different house, another house, lives with my brother in law, with my brother-in-law, brother in law, with her other son, another son, another village, not with us, not with me]
 
 death_certificate:
   kind: yesno
@@ -124,9 +139,11 @@ death_certificate:
     "yes":
       te: [సర్టిఫికేట్ ఉంది, ధృవీకరణ పత్రం ఉంది, పత్రం ఉంది]
       hi: [सर्टिफिकेट है, प्रमाण पत्र है]
+      en: [have the certificate, have the death certificate, certificate is there, i have it]
     "no":
       te: [సర్టిఫికేట్ లేదు, ధృవీకరణ పత్రం లేదు, పత్రం లేదు, తీసుకోలేదు, ఇవ్వలేదు]
       hi: [सर्टिफिकेट नहीं, प्रमाण पत्र नहीं, नहीं बनवाया]
+      en: [no certificate, "don't have the certificate", do not have the certificate, not made, "haven't got it"]
 
 aadhaar_linked:
   kind: yesno
@@ -143,9 +160,11 @@ aadhaar_linked:
     "yes":
       te: [ఆధార్ లింక్ అయింది, లింక్ అయింది, లింక్ ఉంది, ఆధార్ ఇచ్చాను]
       hi: [आधार जुड़ा है, लिंक है, लिंक हो गया, आधार दिया है]
+      en: [aadhaar is linked, it is linked, linked, seeded, gave aadhaar at the bank]
     "no":
       te: [లింక్ కాలేదు, లింక్ లేదు, సీడింగ్ కాలేదు, ఎన్పీసీఐ, ఆధార్ ఇవ్వలేదు]
       hi: [लिंक नहीं, जुड़ा नहीं, सीडिंग नहीं, एनपीसीआई, आधार नहीं दिया]
+      en: [not linked, not seeded, no seeding, npci, "didn't give aadhaar", did not give aadhaar]
 
 fingerprint_ok:
   kind: yesno
@@ -161,9 +180,11 @@ fingerprint_ok:
     "yes":
       te: [వేలిముద్ర పడుతుంది, సరిగ్గా పడుతుంది, పడుతుంది]
       hi: [अंगूठा लगता है, ठीक से लगता, लग जाता है]
+      en: [fingerprint works, it works, thumb works, works fine]
     "no":
       te: [వేలిముద్ర పడటం లేదు, పడటం లేదు, వేలిముద్రలు పడవు, పడదు, బయోమెట్రిక్ పడటం లేదు, రావడం లేదు వేలిముద్ర, అరిగిపోయాయి]
       hi: [अंगूठा नहीं लगता, नहीं लगता, नहीं लग रहा, निशान नहीं आता, घिस गए]
+      en: ["fingerprint doesn't work", fingerprint does not work, "doesn't work", does not work, not working, fingerprint fails, fingers are worn, not matching]
 
 moved:
   kind: yesno
@@ -179,9 +200,11 @@ moved:
     "yes":
       te: [ఊరు మారాను, ఊరు మారాము, ఇల్లు మారాను, వేరే ఊరికి వచ్చాను, వేరే ఊరికి వచ్చాము, కొత్త ఊరు, మారాము, మారాను]
       hi: [गांव बदला, घर बदला, दूसरे गांव आ गए, दूसरे शहर, शिफ्ट हो गए, आ गई हूँ, आ गया हूँ]
+      en: [moved, shifted, changed village, changed house, new village, another town, came here recently]
     "no":
       te: [మారలేదు, ఇక్కడే ఉంటున్నాను, అదే ఊరు, అదే ఇల్లు]
       hi: [नहीं बदला, यहीं रहती, यहीं रहता, वही गांव, वही घर]
+      en: ["didn't move", did not move, same village, same house, never moved, always lived here]
 
 sadarem_ok:
   kind: yesno
@@ -197,9 +220,11 @@ sadarem_ok:
     "yes":
       te: [సదరం ఉంది, సర్టిఫికేట్ ఉంది, నలభై శాతం ఉంది, ఎక్కువ ఉంది]
       hi: [सदरम है, सर्टिफिकेट है, चालीस प्रतिशत है, ज़्यादा है]
+      en: [have sadarem, sadarem certificate is there, forty percent, more than forty]
     "no":
       te: [సదరం లేదు, సర్టిఫికేట్ లేదు, శాతం తక్కువ, తక్కువ ఉంది, పర్సెంటేజ్ తక్కువ, తీసుకోలేదు]
       hi: [सदरम नहीं, सर्टिफिकेट नहीं, प्रतिशत कम, कम है, नहीं बनवाया]
+      en: [no sadarem, no certificate, less than forty, below forty, not made]
 
 age_ok:
   kind: yesno
@@ -215,6 +240,8 @@ age_ok:
     "yes":
       te: [అరవై దాటింది, అరవై దాటాయి, డెబ్బై, ఎనభై, అరవై ఐదు, ఎక్కువే]
       hi: [साठ से ज़्यादा, सत्तर, अस्सी, पैंसठ]
+      en: [above sixty, over sixty, more than sixty, seventy, eighty, sixty five]
     "no":
       te: [అరవై కాలేదు, ఇంకా అరవై రాలేదు, యాభై, తక్కువ]
       hi: [साठ नहीं, पचास, पचपन, कम है]
+      en: [not sixty, below sixty, under sixty, less than sixty, fifty, fifty five]
